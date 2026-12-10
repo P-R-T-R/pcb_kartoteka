@@ -15,11 +15,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "62400aa48aedf9cce6e87a8115acfe8e8790c9edd98ee59d3d8e6f9ab42742f3"
+      "sha256": "cc2ac1eeb63358d33ae32f86e272a617ffd451c27c8466369de3060671707891"
     },
     {
       "path": "compose.yaml",
-      "sha256": "b694c569f819a591a3788250b0e4e96fcfd9226a12df2007715395e38fcfe34a"
+      "sha256": "b8e78c866bee455a84c96b0023275116be0fe339d5d8c9441ba2372795b22eb6"
     },
     {
       "path": "docs/ACTIVITY.md",
@@ -35,7 +35,7 @@
     },
     {
       "path": "docs/OPERATIONS.md",
-      "sha256": "756ae7802b5c28f532a2e4d6da82772a8806a0615e9ec1bf0a7f9225ab2e107d"
+      "sha256": "341525fe320288ee613d06b437b734229a5725ee11d88bfe529a03840faea264"
     },
     {
       "path": "docs/REGISTRY_ACCESS.md",
@@ -43,11 +43,15 @@
     },
     {
       "path": "docs/RELEASE.md",
-      "sha256": "cbee113a4377eba86bed990501a0ba788a40ca57b4dac6fabd78469934341fbd"
+      "sha256": "b86f00f6ce15c3c41ba969cfa868aeb008b8c1db69b60886f355e20dd4d275da"
     },
     {
       "path": "docs/RELEASE_NOTES.md",
-      "sha256": "61ba701d3477a60ec248af686a91ae1174831172e2875d509eb055178ceece0b"
+      "sha256": "f3851cfa66240ff61a2a7acf7dc24ad35db4b08db887eb473405795649f7052e"
+    },
+    {
+      "path": "docs/api/PCB_KARTOTEKA_API_AGENT.md",
+      "sha256": "fdb855b13efa524349c7856b77da927b78fcdfcd911bd78c06a30aec9dd3c08e"
     },
     {
       "path": "docs/api/customer-openapi.json",
@@ -3003,7 +3007,7 @@
     },
     {
       "path": "release-manifest.json",
-      "sha256": "c83659060a1f48401514cf9dd94837889e796091acf6f2fd1f1b57ca521a5959"
+      "sha256": "96b6e3dd238e88c413fe3e26b98fdd9135a4aadd164a39772632a12eb8be3292"
     },
     {
       "path": "sbom/activity.cdx.json",

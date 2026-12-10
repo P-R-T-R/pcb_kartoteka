@@ -1,10 +1,12 @@
-# PCB Kartoteka 0.10.0
+# PCB Kartoteka 0.10.1
+
+Пакет 0.10.1 исправляет порядок настройки ролей PostgreSQL при запуске. Версия приложения 0.10.0, схема базы и четыре образа остаются прежними. [Переход с пакета 0.10.0](docs/OPERATIONS.md#переход-с-пакета-0100-на-0101)
 
 Клиентская поставка для Linux/amd64. В ZIP находятся Docker Compose, инструменты защищённой инициализации, инструкции, документация Integration API v1 и материалы лицензирования. Четыре публичных образа GHCR закреплены в [манифесте выпуска](release-manifest.json) по digest. Для их скачивания не требуется учётная запись GitHub.
 
 Для обновления действующей установки сохраните её секреты и проверьте восстановление резервной копии до изменения схемы. [Установка, обновление и откат](docs/OPERATIONS.md)
 
-Отдельный архив содержит соответствующие сторонние исходники. Сверьте его контрольную сумму и храните вместе с клиентским ZIP. [Загрузки v0.10.0](https://github.com/P-R-T-R/pcb_kartoteka/releases/tag/v0.10.0) · [Лицензии сторонних компонентов](licenses/README.md)
+Отдельный архив содержит соответствующие сторонние исходники. Сверьте его контрольную сумму и храните вместе с клиентским ZIP. [Загрузки v0.10.1](https://github.com/P-R-T-R/pcb_kartoteka/releases/tag/v0.10.1) · [Лицензии сторонних компонентов](licenses/README.md)
 
 ## Первый запуск
 
@@ -49,9 +51,9 @@ docker compose ps -a
 | Задача | Документ |
 |---|---|
 | Настройка адресов, секретов, мониторинга | [Руководство администратора](docs/ADMIN_GUIDE.md) |
-| Что изменилось для пользователей | [Изменения 0.10.0](docs/RELEASE_NOTES.md) |
+| Что изменилось для пользователей | [Изменения 0.10.1](docs/RELEASE_NOTES.md) |
 | История изменений и копии Activity | [Activity](docs/ACTIVITY.md) |
 | Очистка и расчёт ёмкости журнала API | [API audit operations](docs/INTEGRATION_API_AUDIT_OPERATIONS.md) |
 | Работа с API | [Руководство на русском](docs/api/ru/PCB_KARTOTEKA_API_CLIENT_GUIDE.md) · [English agent guide](docs/api/en/START_HERE.md) |
-| Контракт и клиент | [OpenAPI](docs/api/customer-openapi.json) · [Python](docs/api/pcb_client.py) |
+| Контракт и клиент | [OpenAPI](docs/api/customer-openapi.json) · [Python](docs/api/pcb_client.py) · [Контекст для ИИ-агента](docs/api/PCB_KARTOTEKA_API_AGENT.md) |
 | Права использования | [Лицензия пакета](LICENSE) · [Лицензии сторонних компонентов и исходники](licenses/README.md) |

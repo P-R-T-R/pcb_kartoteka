@@ -1,5 +1,5 @@
 {
-  "version": "0.10.0",
+  "version": "0.10.1",
   "status": "stable",
   "platform": "linux/amd64",
   "integrationApi": "v1",
@@ -62,5 +62,9 @@
   "applicationVersion": "0.10.0",
   "distribution": "public-customer-release",
   "schemaVersion": 1,
-  "qualifiedDistributionSha256": "3837d544466ec0e9d4a5d19e9d0fc290d913ae30a9ff141731781de896bee852"
+  "qualifiedDistributionSha256": "3837d544466ec0e9d4a5d19e9d0fc290d913ae30a9ff141731781de896bee852",
+  "packagingBase": {
+    "version": "0.10.0",
+    "sha256": "6a3736b0f23ac36a4ba573b330f843201977ffc48afe1fcde2d619f61796e3e2"
+  }
 }

@@ -338,6 +338,8 @@ services:
     depends_on:
       backend:
         condition: service_healthy
+      audit-role:
+        condition: service_completed_successfully
     read_only: true
     cap_drop:
     - ALL
