@@ -1,0 +1,28 @@
+name: Publish PCB Kartoteka v0.10.1
+
+on:
+  push:
+    branches: [codex/v0101-distribution]
+
+permissions: {}
+
+concurrency:
+  group: pcb-kartoteka-release-v0101
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'P-R-T-R/pcb_kartoteka' && github.actor == 'P-R-T-R' && github.triggering_actor == 'P-R-T-R' && !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Validate and publish the exact distribution
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/release-v0101/publish.py
