@@ -1,0 +1,66 @@
+{
+  "version": "0.10.0",
+  "status": "stable",
+  "platform": "linux/amd64",
+  "integrationApi": "v1",
+  "alembic": "046_integration_audit_retention",
+  "images": {
+    "backend": {
+      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-backend-stable:0.10.0@sha256:8e09ae8f75bb6308feafe694a41689cbc33123b78fc01fef04c1e4cff26b8386",
+      "manifest": "sha256:8e09ae8f75bb6308feafe694a41689cbc33123b78fc01fef04c1e4cff26b8386",
+      "config": "sha256:5b4eac640b3b73364220faaff15d498055aab7d80cec0908892e35156f56ae1f",
+      "services": [
+        "backend",
+        "audit-maintenance",
+        "core-migrate"
+      ],
+      "sourceCommit": "06dd015e1ec629f83771357192082b3f3769a385"
+    },
+    "frontend": {
+      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-frontend-stable:0.10.0@sha256:fec11722993c1aaee830edcec54e11faa268a4114b6c62137542f3dbffc43a84",
+      "manifest": "sha256:fec11722993c1aaee830edcec54e11faa268a4114b6c62137542f3dbffc43a84",
+      "config": "sha256:ca033268c4f42e84befc548fa6564f75c5ec5076fc0f058882f09d04a6d0e0f8",
+      "services": [
+        "frontend",
+        "gateway"
+      ],
+      "sourceCommit": "819f17c383820f95f9be348fdcd18b8a915ee8ae"
+    },
+    "activity": {
+      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-backend-stable:0.10.0-activity@sha256:1ef4f21bdef208f580200467948ba2e0dea10ac546893112ba602b7c014a3de7",
+      "manifest": "sha256:1ef4f21bdef208f580200467948ba2e0dea10ac546893112ba602b7c014a3de7",
+      "config": "sha256:4de3c66d347542e63a6c4664db9be4dfa95ecffc6703f75aa4d50b12cdb447a2",
+      "services": [
+        "activity-migrate",
+        "activity-service"
+      ],
+      "sourceCommit": "06dd015e1ec629f83771357192082b3f3769a385"
+    },
+    "postgres": {
+      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-backend-stable:0.10.0-postgres@sha256:0384d4cc6080be6c3647653d5e14ea125bc96b58bb4f2a72162dad40344cda6b",
+      "manifest": "sha256:0384d4cc6080be6c3647653d5e14ea125bc96b58bb4f2a72162dad40344cda6b",
+      "config": "sha256:96acf643120c9942b32a32038cdaae8a7ef489621034e0001f79151801f5f32d",
+      "services": [
+        "postgres",
+        "audit-role",
+        "activity-db",
+        "activity-core-role",
+        "activity-runtime-role",
+        "app-role"
+      ],
+      "sourceCommit": "0aa9012b4204ed7e129bcbd05dc707878bcdbc74"
+    }
+  },
+  "provenance": "The backend and Activity application code is delivered as native extensions. Each OCI manifest retains the source commit used to build that image.",
+  "correspondingSource": {
+    "name": "pcb-kartoteka-0.10.0-oss-corresponding-source.tar.gz",
+    "bytes": 337864550,
+    "sha256": "62367f2d17a64210c8560ad8234631b621bd2cf6c0e304f7ca2548d73ca59934",
+    "download": "https://github.com/P-R-T-R/pcb_kartoteka/releases/download/v0.10.0/pcb-kartoteka-0.10.0-oss-corresponding-source.tar.gz",
+    "checksum": "https://github.com/P-R-T-R/pcb_kartoteka/releases/download/v0.10.0/pcb-kartoteka-0.10.0-oss-corresponding-source.tar.gz.sha256"
+  },
+  "applicationVersion": "0.10.0",
+  "distribution": "public-customer-release",
+  "schemaVersion": 1,
+  "qualifiedDistributionSha256": "3837d544466ec0e9d4a5d19e9d0fc290d913ae30a9ff141731781de896bee852"
+}

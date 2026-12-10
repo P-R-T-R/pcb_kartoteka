@@ -1,54 +1,37 @@
-# Operations
+# Установка, обновление и восстановление
 
-This repository contains customer-owned deployment configuration only. Application source code, customer databases, credentials and backups are not part of it.
+Команды выполняются из каталога пакета. В обычной установке используется один `compose.yaml`. Имена проекта и томов определяют, какую базу откроет Docker Compose. Сохраните прежнее имя проекта при обновлении. Исходные секреты, в том числе pepper, нужны вместе с резервными копиями.
 
-## First start
+## Резервное копирование
 
-1. Install Docker Engine with the Compose plugin.
-2. Copy `.env.example` to `.env` and replace every `CHANGE_ME` value.
-3. Keep `POSTGRES_PASSWORD` URL-safe and use the same value inside `DATABASE_URL`.
-4. Set `DATABASE_TARGET_CONFIRMATION` to the exact credential-free target from
-   `DATABASE_URL`, normally `postgres:5432/pcb_catalog`.
-5. Confirm that `APP_VERSION` and the image digests match `docs/RELEASE.md`.
-6. Stable images are public; no registry account or token is required.
-7. Run `docker compose config` and inspect the result without publishing it.
-8. Run `docker compose pull && docker compose up -d`.
-9. Check `docker compose ps` and `curl -fsS http://127.0.0.1:18003/api/health`.
+Закройте пользовательскую запись на шлюзе, остановите `backend`, `audit-maintenance` и `activity-service` перед созданием согласованной пары копий уже работающей 0.10.0. Базы оставьте доступными. Для 0.9.2 остановите существующие службы записи. При работе в старом каталоге сохраняйте прежние COMPOSE_PROJECT_NAME и COMPOSE_FILE, включая действующий Activity overlay, чтобы скрипты нашли обе базы. Затем выполните:
 
-The default bind address is loopback. Put a company-managed HTTPS reverse proxy in front of it. Do not expose PostgreSQL or the backend container directly.
+```sh
+sh scripts/backup.sh
+sh scripts/backup-activity.sh
+```
 
-## Updating
+Второй скрипт нужен при работающей базе Activity. Сохраните файлы и их контрольные суммы вне хоста в зашифрованном хранилище. Сохраните отдельно конфигурацию, имена и идентичности томов, секреты и версии образов. Проверьте восстановление обеих копий на отдельном экземпляре, вход и число строк каталога и истории. Только затем возобновите службы и откройте шлюз.
 
-1. Create and verify a backup.
-2. Change `APP_VERSION`, `BACKEND_DIGEST` and `FRONTEND_DIGEST` to the exact
-   values in the approved `docs/RELEASE.md` record. When upgrading from 0.7.0,
-   also change `BACKEND_IMAGE` and `FRONTEND_IMAGE` to the `-stable` names in
-   `.env.example`. Preserve all other settings; Git does not update `.env`.
-3. Check `docker compose config --images`, then run `docker compose pull`.
-   Continue only if all images downloaded successfully.
-4. Run `docker compose up -d --remove-orphans`.
-5. Check health, including the expected release version, login, read access
-   and one write operation.
-6. Keep the previous image version available for rollback.
+## Переход с опубликованной 0.9.2
 
-Never use a `latest` tag and never deploy by a mutable tag alone. Compose pins
-both images by digest. Record the approved version and both image digests from
-`docs/RELEASE.md` in the change ticket before updating.
+1. Пока старая версия обслуживает пользователей, подготовьте новый каталог пакета, CPU/диск для резервной копии и окно обслуживания. Сверьте имена проекта, основной БД, томов, схему `042_shared_assembly_boards`, версию PostgreSQL 16 и владельцев файлов данных. Не используйте ранее испытанную копию как единственную актуальную копию.
+2. Сохраните исходный каталог 0.9.2, старые образы и его защищённый `.env`. В новом каталоге перенесите значения действующих настроек и парольных привязок; сохраните JWT, ключ приложения, учётные записи и существующий pepper. Создайте **только отсутствующие** секреты из нового шаблона, включая независимый `CORE_RUNTIME_PASSWORD` для роли приложения, пароль роли аудита, отдельный pepper, если API ранее отсутствовал, и три пароля Activity, если сервис впервые включается. Каждый новый секрет — независимые 32 случайных байта в hex. Инициализатор чистой установки предназначен для пустой установки. Удалите старый `COMPOSE_FILE` из нового окружения и используйте один поставленный Compose. Сохраните прежний `COMPOSE_PROJECT_NAME`, если он был задан.
+3. Сверьте `docker compose config --images` с манифестом, скачайте все четыре образа до остановки служб. Закройте запись, сделайте согласованные копии и проверьте фактическое восстановление. Остановите старое приложение без удаления томов. Если старый PostgreSQL не может передать существующий том из-за UID/GID или прав, остановитесь и восстановите в отдельный подготовленный том, проверив его до переключения.
+4. Запустите `docker compose up -d --wait --wait-timeout 300`. Штатная миграция доводит 042 до 046. При неизвестной схеме сохраните диагностику и используйте проверенный план восстановления. Индекс аудита строится в окно обслуживания. Проверьте состояние семи постоянных служб, нулевой код шести одноразовых задач, вход, проекты и исполнения, доступ разрешённого ключа, изоляцию областей и поступление истории Activity. Откройте запись после сверки данных.
 
-See `docs/ADMIN_GUIDE.md` for the complete configuration, capacity, domain,
-monitoring, backup, update, rollback and incident-response guide.
+## Роли основной базы
 
-## Backup and restore
+`DATABASE_URL` использует прежнего владельца базы. Одноразовая задача `core-migrate` выполняет миграции и создаёт первого администратора пустой установки. Задача `app-role` создаёт и проверяет отдельную роль `pcb_app_runtime`. Постоянный backend подключается с `CORE_RUNTIME_PASSWORD`. Храните этот пароль вместе с остальными секретами установки и резервными копиями. Задачи миграции и настройки прав завершаются до запуска backend.
 
-Run `sh scripts/backup.sh` from the repository root. Copy verified backups to encrypted storage outside this host. Test restore regularly on an isolated environment.
+Для поставляемого Compose `DATABASE_TARGET_CONFIRMATION` должен совпадать с `postgres:5432/<POSTGRES_DB>`. Мигратор сверяет этот адрес с владельческим `DATABASE_URL` до изменения схемы. Если имя `pcb_app_runtime` занято ролью, созданной вне этой установки, или в базе сохранено право `CREATE` для `PUBLIC`, подготовка роли останавливается. Проверьте владельца роли и существующие права до открытия шлюза. Повторный запуск проверяет текущий пароль управляемой роли и сохраняет его.
 
-When the Activity overlay is enabled, back up and restore its separate database
-as described in `docs/ACTIVITY.md`; the core backup does not include it.
+Для ранее подготовленной установки с Integration API и схемой `045_merge_catalog_api` применяйте тот же порядок резервного копирования и переключения. Сохраните действующий `INTEGRATION_API_PEPPER` и существующие секреты, добавьте только отсутствующий пароль роли приложения. После миграции 045→046 проверьте доступ одним действующим ключом, его область проектов и отказ для ранее отозванного ключа. Для отката восстановите копию схемы 045 на соответствующей прежней сборке.
 
-Restore is destructive: `sh scripts/restore.sh <backup-file>`. The script requires typing `RESTORE`, stops the backend, replaces the database and starts the backend again.
+## Откат и аварийное восстановление
 
-## Access policy
+Снова закройте трафик. Сохраните состояние после неудачи и зафиксируйте новые записи после контрольной точки. Для проверки отката на том же хосте задайте другое имя проекта Compose, свободный loopback-порт и новые тома. Новый каталог сам по себе не изолирует тома. Не выполняйте `down -v` для рабочей установки. На отдельной цели поднимите прежние образы, конфигурацию и роли 0.9.2, восстановите соответствующие дампы 042 и Activity и проверьте данные до перевода пользователей. Переход на старый тег сам по себе не возвращает схему. Перенос или потеря записей после копии требует решения владельца данных.
 
-`PUBLIC_READ_ENABLED=false` requires authentication for normal use. Set it to `true` only when anonymous read access is explicitly accepted by the customer. Administrative and write operations remain authenticated.
+На 0.10.0 запускайте `sh scripts/restore.sh <core.sql.gz>` только с доверенным полным дампом и резервом под распакованный SQL. Скрипт запрашивает `RESTORE`, останавливает писателей, пересоздаёт целевую базу, загружает транзакцию и проверяет каталог до возобновления ранее работавших служб. **При ошибке загрузки целевая база уже может быть пересоздана.** Сохраните закрытый шлюз и остановленные службы, исправьте причину и восстановитесь из проверенной копии.
 
-The customer owns the domain, TLS certificates, users, database, backups, monitoring and incident response. The product owner supplies signed-off image versions but has no access to customer data.
+Для отдельной истории используйте `sh scripts/restore-activity.sh <activity.sql.gz>`. Загрузка Activity может оставить частично заполненную БД при ошибке SQL. Есть риск потери части истории даже при успешной проверке gzip. Сначала испытайте пару копий в изоляции, проверьте количество исторических событий и соответствие очереди основной БД. [Порядок работы с Activity](ACTIVITY.md)

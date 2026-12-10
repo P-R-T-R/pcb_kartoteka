@@ -1,28 +1,11 @@
-# Activity service deployment
+# Activity service
 
-Use this overlay only with a release whose backend image includes the Activity
-service. The previously published 0.8.2 image does not include it. Keep the exact
-approved backend digest: the web API and the worker use the same image in
-separate containers.
-
-Add these settings to the deployment environment using three different random
-URL-safe values, for example at least 32 hexadecimal characters each:
-
-```dotenv
-ACTIVITY_DB_PASSWORD=CHANGE_ME_DATABASE_OWNER_PASSWORD
-ACTIVITY_CORE_DB_PASSWORD=CHANGE_ME_OUTBOX_READER_PASSWORD
-ACTIVITY_RUNTIME_PASSWORD=CHANGE_ME_ACTIVITY_WRITER_PASSWORD
-COMPOSE_FILE=compose.yaml:compose.activity.yaml
-```
-
-On Windows use `;` instead of `:` in COMPOSE_FILE. Use this same environment for
-all subsequent compose, backup, upgrade and rollback commands. Never print
-resolved compose configuration or credentials into support logs.
+The standard Compose distribution starts activity-service and its migration job from the dedicated Activity image. Both databases and the role provisioning jobs use the pinned PostgreSQL image. The service and its database have no published ports. Activity uses its own database owner, core outbox reader and runtime writer. Generate and retain independent credentials for all three.
 
 ## Installation and upgrade
 
 1. Back up the core and Activity databases before upgrading.
-2. Set the approved application version and digests, then run `docker compose pull`.
+2. Compare `docker compose config --images` with [the pinned release references](../release-manifest.json), then run `docker compose pull`.
 3. Stop `activity-service` before an upgrade of an existing installation.
 4. Run `docker compose up -d --wait --wait-timeout 180`.
 5. Verify `docker compose ps -a`: migration and role-bootstrap jobs must exit 0;
@@ -57,3 +40,5 @@ outbox. Use the previously approved application digests. Do not downgrade the
 Activity schema or delete its volume automatically. Queued events remain for
 the next compatible worker. The existing administrator journal uses core audit
 records and remains available while the mirror worker is stopped.
+
+A failed Activity restore may leave the target database empty or partially populated. Keep traffic paused, restore a verified matching pair into an isolated environment, compare historical event counts and pending deliveries, and verify a new event before switching traffic.
