@@ -1,131 +1,58 @@
 #!/bin/sh
 set -eu
-umask 077
+. "$(dirname -- "$0")/backup.sh"
 
-BACKUP_FILE="${1:-}"
-if [ -z "$BACKUP_FILE" ] || [ ! -f "$BACKUP_FILE" ]; then
-  echo "Usage: $0 ./backups/pcb_backup_YYYYMMDD_HHMMSS.sql.gz" >&2
-  exit 1
+mode=core
+confirmation=RESTORE
+writers='gateway backend audit-maintenance activity-service'
+if [ "${1:-}" = --activity ]; then
+    shift
+    mode=activity
+    confirmation=RESTORE_ACTIVITY
+    writers=activity-service
 fi
+[ "$#" -eq 1 ] && [ -f "$1" ] || fail 'Укажите файл .dump, созданный скриптом резервного копирования этого выпуска.'
 
-STAGING_DIR=$(mktemp -d "${TMPDIR:-/tmp}/pcb_restore.XXXXXXXX")
-RAW_FILE="$STAGING_DIR/dump.sql"
-trap 'rm -f "$RAW_FILE"; rmdir "$STAGING_DIR"' EXIT
-trap 'exit 1' HUP INT TERM
+prepare
+staging=$(mktemp -d "$state/.restore.XXXXXXXX")
+archive=$staging/archive.dump
+cp -- "$1" "$archive"
+check_archive || fail 'Восстановление отклонено: архив неполный или не соответствует базе и истории схемы.'
 
-# Decompress the entire archive and verify gzip's exit status before stopping
-# writers or touching the live database.
-gzip -dc "$BACKUP_FILE" > "$RAW_FILE"
-if ! awk '
-  { sub(/\r$/, "") }
-  /^-- PostgreSQL database dump$/ && !complete { header = 1 }
-  /^CREATE TABLE public\.projects \(/ && header && !complete { projects = 1 }
-  /^CREATE TABLE public\.alembic_version \(/ && header && !complete { version = 1 }
-  /^-- PostgreSQL database dump complete$/ { complete = 1; next }
-  complete && !/^(--|[[:space:]]*|\\unrestrict [A-Za-z0-9]+)$/ { extra = 1 }
-  END { exit !(header && projects && version && complete && !extra) }
-' "$RAW_FILE"; then
-  echo "Restore rejected: expected a complete PCB catalog dump." >&2
-  exit 1
-fi
-
-printf 'This replaces the current database. Type RESTORE: '
-read -r CONFIRM
-[ "$CONFIRM" = "RESTORE" ] || { echo "Restore cancelled"; exit 1; }
-
-has_service() { printf '%s\n' "$1" | grep -Fxq "$2"; }
-services=$(docker compose config --services)
-running=$(docker compose ps --status running --services)
-
-if grep -Eq '^GRANT .* TO pcb_audit_maintainer;' "$RAW_FILE" && ! has_service "$services" audit-role; then
-  echo "Restore rejected: include the Integration API Compose configuration with audit-role for this backup." >&2
-  exit 1
-fi
-if grep -Eq '^GRANT .* TO pcb_app_runtime;' "$RAW_FILE" && ! has_service "$services" app-role; then
-  echo "Restore rejected: include the matching Compose configuration with app-role for this backup." >&2
-  exit 1
-fi
-if has_service "$services" audit-role && ! grep -Eq '^CREATE TABLE public\.integration_api_requests \(' "$RAW_FILE"; then
-  echo "Restore rejected: restore this earlier schema on its matching deployment before upgrading." >&2
-  exit 1
-fi
-
-set --
-for service in backend audit-maintenance activity-service; do
-  if has_service "$services" "$service"; then
-    set -- "$@" "$service"
-  elif has_service "$running" "$service"; then
-    echo "Restore rejected: include the Compose configuration for $service." >&2
-    exit 1
-  fi
+running=
+for writer in $writers; do
+    if [ -z "$(compose ps -q "$writer")" ]; then continue; fi
+    id=$(container_for "$writer") || fail 'Не удалось подтвердить принадлежность работающей службы этому каталогу.'
+    running="$running $id"
 done
 
-# A core backup can contain ACLs for the Activity reader. Require the existing
-# Activity bootstrap to have initialized that role before a destructive restore.
-if grep -Eq '^GRANT .* TO pcb_activity_reader;' "$RAW_FILE"; then
-  activity_role=$(docker compose exec -T postgres sh -eu -c '
-    psql -X -w -U "$POSTGRES_USER" -d postgres -v ON_ERROR_STOP=1 -At \
-      -c "SELECT EXISTS (SELECT FROM pg_roles WHERE rolname = '\''pcb_activity_reader'\'');"
-  ')
-  if [ "$activity_role" != t ]; then
-    echo "Restore rejected: initialize the documented Activity role on the target first." >&2
-    exit 1
-  fi
+printf 'Проект %s, база %s. Для замены данных введите %s: ' "$project" "$db_name" "$confirmation"
+read -r answer && [ "$answer" = "$confirmation" ] || fail 'Восстановление отменено.'
+if [ -n "$running" ]; then
+    docker stop $running >/dev/null || fail 'Не удалось остановить запись в базу.'
 fi
 
-if [ "$#" -gt 0 ]; then
-  docker compose stop "$@"
-fi
-if has_service "$services" app-role; then
-  docker compose run -T --rm --no-deps app-role --role-only
-fi
-if has_service "$services" audit-role; then
-  docker compose run -T --rm --no-deps audit-role --role-only
+resume() {
+    if [ -n "$running" ]; then docker start $running >/dev/null; fi
+}
+
+active=$(query "SELECT count(*) FROM pg_stat_activity WHERE backend_type='client backend' AND pid <> pg_backend_pid() AND datname=current_database()" 2>/dev/null) || active=unknown
+if [ "$active" != 0 ]; then
+    resume || fail 'Обнаружены подключения. Не удалось повторно запустить службы.'
+    fail 'Восстановление отклонено: к базе ещё подключены клиенты или проверка недоступна.'
 fi
 
-docker compose exec -T postgres sh -eu -c '
-  case "$POSTGRES_DB" in ""|postgres|template0|template1|*[!A-Za-z0-9_]*) echo "Unsafe database identifier" >&2; exit 1;; esac
-  case "$POSTGRES_USER" in ""|*[!A-Za-z0-9_]*) echo "Unsafe database owner identifier" >&2; exit 1;; esac
-  psql -X -w -U "$POSTGRES_USER" -d postgres -v ON_ERROR_STOP=1 \
-    -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '\''$POSTGRES_DB'\'' AND pid <> pg_backend_pid();" \
-    -c "DROP DATABASE IF EXISTS \"$POSTGRES_DB\";" \
-    -c "CREATE DATABASE \"$POSTGRES_DB\" OWNER \"$POSTGRES_USER\";"
-'
-if ! docker compose exec -T postgres sh -eu -c '
-  psql -X -w -q -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
-    -v ON_ERROR_STOP=1 -v VERBOSITY=terse --single-transaction -f -
-' < "$RAW_FILE"; then
-  echo "Restore replay failed. Database writers remain stopped." >&2
-  exit 1
-fi
-docker compose exec -T postgres sh -eu -c '
-  psql -X -w -q -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 \
-    -c "SELECT count(*) FROM public.projects;" \
-    -c "DO \$check\$ BEGIN IF (SELECT count(*) FROM public.alembic_version) <> 1 THEN RAISE EXCEPTION '\''Expected one Alembic revision in restored catalog'\''; END IF; END \$check\$;"
-' >/dev/null
-
-# Role definitions are cluster-wide, but database grants need to be reapplied
-# after replacing the database. Leave writers stopped if replay or checks fail.
-if has_service "$services" app-role; then
-  docker compose run -T --rm --no-deps app-role
-fi
-if has_service "$services" audit-role; then
-  docker compose run -T --rm --no-deps audit-role
-fi
-if has_service "$services" activity-core-role; then
-  docker compose run -T --rm --no-deps activity-core-role
+# Restore objects and ACLs in one transaction on the existing database.
+# No database or volume is dropped, and any replay error rolls back all DDL and data changes.
+if ! database pg_restore --clean --if-exists --single-transaction --exit-on-error < "$archive" >/dev/null 2>&1; then
+    resume || fail 'Восстановление отменено. Не удалось повторно запустить службы.'
+    fail 'Восстановление не выполнено. Изменения данных отменены транзакцией.'
 fi
 
-set --
-for service in backend audit-maintenance activity-service; do
-  if has_service "$running" "$service"; then
-    set -- "$@" "$service"
-  fi
-done
-if [ "$#" -gt 0 ] && ! docker compose start "$@"; then
-  docker compose stop "$@" || true
-  echo "Restore completed, but resuming the previously running writers failed." >&2
-  exit 1
+current_history=$(query "$history_query" 2>/dev/null) || fail 'Не удалось проверить восстановленную схему. Службы записи остановлены.'
+[ "$current_history" = "$expected_history" ] || fail 'Не подтверждена история восстановленной схемы. Службы записи остановлены.'
+if ! resume; then
+    if [ -n "$running" ]; then docker stop $running >/dev/null 2>&1 || :; fi
+    fail 'Данные восстановлены, но запуск служб не удался.'
 fi
-
-echo "Restore completed. Verify login, projects, boards, products and executions."
+printf 'Восстановление завершено для проекта %s и базы %s.\n' "$project" "$db_name"

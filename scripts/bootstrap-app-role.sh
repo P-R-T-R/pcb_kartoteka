@@ -67,8 +67,8 @@ SELECT format('GRANT CONNECT ON DATABASE %I TO pcb_app_runtime', current_databas
 DO $check$
 BEGIN
     IF (SELECT count(*) FROM public.alembic_version) <> 1
-        OR NOT EXISTS (SELECT FROM public.alembic_version WHERE version_num='046_integration_audit_retention') THEN
-        RAISE EXCEPTION 'Core runtime grants require the qualified 046 catalog';
+        OR NOT EXISTS (SELECT FROM public.alembic_version WHERE version_num IN ('046_integration_audit_retention','047_integration_write')) THEN
+        RAISE EXCEPTION 'Core runtime grants require catalog revision 046 or 047';
     END IF;
 END
 $check$;
@@ -84,6 +84,10 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON
     public.eskd_migration_board_decisions, public.service_branding, public.users
     TO pcb_app_runtime;
 GRANT SELECT, INSERT, UPDATE ON public.integration_api_keys TO pcb_app_runtime;
+SELECT EXISTS (SELECT FROM public.alembic_version WHERE version_num='047_integration_write') AS write_contract \gset
+\if :write_contract
+GRANT SELECT, INSERT ON public.integration_command_receipts TO pcb_app_runtime;
+\endif
 GRANT SELECT, INSERT ON public.audit_logs, public.integration_api_requests TO pcb_app_runtime;
 GRANT INSERT ON public.activity_outbox_events TO pcb_app_runtime;
 -- The ORM returns generated columns after an insert into the outbox.

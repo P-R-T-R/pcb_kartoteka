@@ -1,0 +1,5585 @@
+{
+  "version": "2.0",
+  "resources": {
+    "project": {
+      "label": "Проекты",
+      "fields": {
+        "number": {
+          "label": "Номер проекта",
+          "schema": {
+            "title": "Number",
+            "type": "integer"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "name": {
+          "label": "Наименование",
+          "schema": {
+            "description": "Project name",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "description": {
+          "label": "Описание",
+          "schema": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Project description",
+            "title": "Description"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "is_visible": {
+          "label": "Видимость проекта",
+          "schema": {
+            "title": "Is Visible",
+            "type": "boolean"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "boards_count": {
+          "label": "Количество плат",
+          "schema": {
+            "default": 0,
+            "description": "Number of boards in project",
+            "title": "Boards Count",
+            "type": "integer"
+          },
+          "classification": "computed",
+          "readable": true,
+          "write_reason": "Значение рассчитывается или выделяется сервером."
+        },
+        "created_at": {
+          "label": "Создано",
+          "schema": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "classification": "system",
+          "readable": true,
+          "write_reason": "Служебное поле истории и атрибуции."
+        },
+        "updated_at": {
+          "label": "Изменено",
+          "schema": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "classification": "system",
+          "readable": true,
+          "write_reason": "Служебное поле истории и атрибуции."
+        },
+        "id": {
+          "label": "Идентификатор",
+          "schema": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        }
+      },
+      "actions": {
+        "create": {
+          "label": "Создать проект",
+          "description": "Номер задаёт клиент. Действие разрешается отдельно на уровне установки.",
+          "target": null,
+          "result": "project",
+          "available": true,
+          "mode": "create",
+          "inputs": {
+            "number": {
+              "label": "Номер проекта",
+              "schema": {
+                "description": "Project number (1-999)",
+                "maximum": 999,
+                "minimum": 1,
+                "title": "Number",
+                "type": "integer"
+              },
+              "required": true
+            },
+            "name": {
+              "label": "Наименование",
+              "schema": {
+                "description": "Project name",
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "required": true
+            },
+            "description": {
+              "label": "Описание",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Project description",
+                "title": "Description"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "description": "Project number (1-999)",
+                "maximum": 999,
+                "minimum": 1,
+                "title": "Number",
+                "type": "integer"
+              },
+              "name": {
+                "description": "Project name",
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Project description",
+                "title": "Description"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "number",
+              "name"
+            ]
+          },
+          "required": [
+            "number",
+            "name"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "update": {
+          "label": "Изменить проект",
+          "description": "Номер проекта должен быть свободен.",
+          "target": "project",
+          "result": "project",
+          "available": true,
+          "mode": "update",
+          "inputs": {
+            "number": {
+              "label": "Номер проекта",
+              "schema": {
+                "title": "Number",
+                "maximum": 999,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "required": false
+            },
+            "name": {
+              "label": "Наименование",
+              "schema": {
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "required": false
+            },
+            "description": {
+              "label": "Описание",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Description"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "title": "Number",
+                "maximum": 999,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "name": {
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Description"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "set_visibility": {
+          "label": "Изменить видимость проекта",
+          "description": "Скрытый проект доступен по ID для возврата видимости. Остальные данные и операции на скрытом проекте недоступны.",
+          "target": "project",
+          "result": "project",
+          "available": true,
+          "mode": "action",
+          "inputs": {
+            "is_visible": {
+              "label": "Видимость проекта",
+              "schema": {
+                "title": "Is Visible",
+                "type": "boolean"
+              },
+              "required": true
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "is_visible": {
+                "title": "Is Visible",
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "is_visible"
+            ]
+          },
+          "required": [
+            "is_visible"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        }
+      }
+    },
+    "board": {
+      "label": "Платы и ревизии",
+      "fields": {
+        "name": {
+          "label": "Наименование",
+          "schema": {
+            "title": "Name",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "status": {
+          "label": "Статус платы",
+          "schema": {
+            "description": "Board status enum.",
+            "enum": [
+              "development",
+              "ordered",
+              "received",
+              "production",
+              "archive"
+            ],
+            "title": "BoardStatus",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "quantity_stock": {
+          "label": "На складе",
+          "schema": {
+            "title": "Quantity Stock",
+            "type": "integer"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "quantity_ordered": {
+          "label": "Заказано",
+          "schema": {
+            "title": "Quantity Ordered",
+            "type": "integer"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "quantity_production": {
+          "label": "В производстве",
+          "schema": {
+            "title": "Quantity Production",
+            "type": "integer"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "comment": {
+          "label": "Комментарий",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "initial_execution_description": {
+          "label": "Описание начального исполнения",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Initial Execution Description"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "altium_project_name": {
+          "label": "Проект Altium",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Altium Project Name"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "release_revision": {
+          "label": "Ревизия выпуска (rev:)",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Release Revision"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "altium_link": {
+          "label": "Ссылка Altium",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Altium Link"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "legacy_designation": {
+          "label": "Ранее выданное обозначение",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legacy Designation"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "textolite_name": {
+          "label": "Наименование текстолита",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Textolite Name"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "revision_name": {
+          "label": "Название ревизии",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision Name"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "board_number": {
+          "label": "Номер платы",
+          "schema": {
+            "title": "Board Number",
+            "type": "integer"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "revision": {
+          "label": "Номер ревизии в картотеке",
+          "schema": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "assembly_designation": {
+          "label": "Обозначение сборки",
+          "schema": {
+            "description": "Assembly designation (ТРЛЕ.ЭХХ.99.ПП.R0)",
+            "title": "Assembly Designation",
+            "type": "string"
+          },
+          "classification": "computed",
+          "readable": true,
+          "write_reason": "Ручной ввод — board.update.legacy_designation. Зарегистрированный номер меняется в реестре ЕСКД."
+        },
+        "pcb_designation": {
+          "label": "Обозначение текстолита",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "PCB designation, if assigned",
+            "title": "Pcb Designation"
+          },
+          "classification": "computed",
+          "readable": true,
+          "write_reason": "Ручной ввод — board.update.textolite_name. Назначение по классификатору — board.create_textolite. Зарегистрированный номер меняется в реестре ЕСКД."
+        },
+        "created_at": {
+          "label": "Создано",
+          "schema": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "classification": "system",
+          "readable": true,
+          "write_reason": "Служебное поле истории и атрибуции."
+        },
+        "updated_at": {
+          "label": "Изменено",
+          "schema": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "classification": "system",
+          "readable": true,
+          "write_reason": "Служебное поле истории и атрибуции."
+        },
+        "id": {
+          "label": "Идентификатор",
+          "schema": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "project_id": {
+          "label": "Проект",
+          "schema": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "assembly_id": {
+          "label": "Связанная сборка",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assembly Id"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "assembly_ids": {
+          "label": "Связанные сборки",
+          "schema": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Assembly Ids",
+            "type": "array"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "project_number": {
+          "label": "Номер связанного проекта",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Project Number"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "project_name": {
+          "label": "Название связанного проекта",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Project Name"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "assembly_quantity": {
+          "label": "Количество в связанной сборке",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assembly Quantity"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "used_in_products": {
+          "label": "Применяемость в изделиях",
+          "schema": {
+            "items": {
+              "description": "Product/project where this board revision is used.",
+              "properties": {
+                "product_id": {
+                  "format": "uuid",
+                  "title": "Product Id",
+                  "type": "string"
+                },
+                "product_decimal_number": {
+                  "title": "Product Decimal Number",
+                  "type": "string"
+                },
+                "product_name": {
+                  "title": "Product Name",
+                  "type": "string"
+                },
+                "project_id": {
+                  "format": "uuid",
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "project_number": {
+                  "title": "Project Number",
+                  "type": "integer"
+                },
+                "project_name": {
+                  "title": "Project Name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "product_id",
+                "product_decimal_number",
+                "product_name",
+                "project_id",
+                "project_number",
+                "project_name"
+              ],
+              "title": "BoardProductUsage",
+              "type": "object"
+            },
+            "title": "Used In Products",
+            "type": "array"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "executions": {
+          "label": "Исполнения",
+          "schema": {
+            "items": {
+              "description": "Execution variant within a board revision.",
+              "properties": {
+                "id": {
+                  "format": "uuid",
+                  "title": "Id",
+                  "type": "string"
+                },
+                "board_id": {
+                  "format": "uuid",
+                  "title": "Board Id",
+                  "type": "string"
+                },
+                "execution_number": {
+                  "title": "Execution Number",
+                  "type": "integer"
+                },
+                "designation": {
+                  "title": "Designation",
+                  "type": "string"
+                },
+                "description": {
+                  "title": "Description",
+                  "type": "string"
+                },
+                "created_by_username": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "default": null,
+                  "title": "Created By Username"
+                },
+                "used_in_products": {
+                  "items": {
+                    "description": "Product/project where this board revision is used.",
+                    "properties": {
+                      "product_id": {
+                        "format": "uuid",
+                        "title": "Product Id",
+                        "type": "string"
+                      },
+                      "product_decimal_number": {
+                        "title": "Product Decimal Number",
+                        "type": "string"
+                      },
+                      "product_name": {
+                        "title": "Product Name",
+                        "type": "string"
+                      },
+                      "project_id": {
+                        "format": "uuid",
+                        "title": "Project Id",
+                        "type": "string"
+                      },
+                      "project_number": {
+                        "title": "Project Number",
+                        "type": "integer"
+                      },
+                      "project_name": {
+                        "title": "Project Name",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "product_id",
+                      "product_decimal_number",
+                      "product_name",
+                      "project_id",
+                      "project_number",
+                      "project_name"
+                    ],
+                    "title": "BoardProductUsage",
+                    "type": "object"
+                  },
+                  "title": "Used In Products",
+                  "type": "array"
+                },
+                "created_at": {
+                  "format": "date-time",
+                  "title": "Created At",
+                  "type": "string"
+                },
+                "updated_at": {
+                  "format": "date-time",
+                  "title": "Updated At",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "board_id",
+                "execution_number",
+                "designation",
+                "description",
+                "created_at",
+                "updated_at"
+              ],
+              "title": "BoardExecutionResponse",
+              "type": "object"
+            },
+            "title": "Executions",
+            "type": "array"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "created_by_username": {
+          "label": "Создал пользователь",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Username of the creator",
+            "title": "Created By Username"
+          },
+          "classification": "system",
+          "readable": false,
+          "reason": "Служебное поле истории и атрибуции.",
+          "write_reason": "Служебное поле истории и атрибуции."
+        }
+      },
+      "actions": {
+        "create": {
+          "label": "Зарегистрировать плату",
+          "description": "Картотека выделяет номер семейства и создаёт первую ревизию. Явное имя Altium сохраняется. Без имени применяется правило картотеки.",
+          "target": "project",
+          "result": "board",
+          "available": true,
+          "mode": "create",
+          "inputs": {
+            "name": {
+              "label": "Наименование",
+              "schema": {
+                "description": "Board name",
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "required": true
+            },
+            "comment": {
+              "label": "Комментарий",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Comment",
+                "title": "Comment"
+              },
+              "required": false
+            },
+            "initial_execution_description": {
+              "label": "Описание начального исполнения",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Initial execution description",
+                "title": "Initial Execution Description"
+              },
+              "required": false
+            },
+            "altium_project_name": {
+              "label": "Проект Altium",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Altium project name",
+                "title": "Altium Project Name"
+              },
+              "required": false
+            },
+            "release_revision": {
+              "label": "Ревизия выпуска (rev:)",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 20,
+                    "pattern": "^\\d+(?:\\.\\d+)*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Manually entered Board release revision, for example 1.2",
+                "title": "Release Revision"
+              },
+              "required": false
+            },
+            "altium_link": {
+              "label": "Ссылка Altium",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Altium vault link",
+                "title": "Altium Link"
+              },
+              "required": false
+            },
+            "legacy_designation": {
+              "label": "Ранее выданное обозначение",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Legacy designation (if non-standard format)",
+                "title": "Legacy Designation"
+              },
+              "required": false
+            },
+            "textolite_name": {
+              "label": "Наименование текстолита",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Textolite name for ESKD boards",
+                "title": "Textolite Name"
+              },
+              "required": false
+            },
+            "revision_name": {
+              "label": "Название ревизии",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Revision-specific name (e.g., Rev.1.0, Rev.1.1)",
+                "title": "Revision Name"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "description": "Board name",
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "comment": {
+                "anyOf": [
+                  {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Comment",
+                "title": "Comment"
+              },
+              "initial_execution_description": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Initial execution description",
+                "title": "Initial Execution Description"
+              },
+              "altium_project_name": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Altium project name",
+                "title": "Altium Project Name"
+              },
+              "release_revision": {
+                "anyOf": [
+                  {
+                    "maxLength": 20,
+                    "pattern": "^\\d+(?:\\.\\d+)*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Manually entered Board release revision, for example 1.2",
+                "title": "Release Revision"
+              },
+              "altium_link": {
+                "anyOf": [
+                  {
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Altium vault link",
+                "title": "Altium Link"
+              },
+              "legacy_designation": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Legacy designation (if non-standard format)",
+                "title": "Legacy Designation"
+              },
+              "textolite_name": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Textolite name for ESKD boards",
+                "title": "Textolite Name"
+              },
+              "revision_name": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Revision-specific name (e.g., Rev.1.0, Rev.1.1)",
+                "title": "Revision Name"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ]
+          },
+          "required": [
+            "name"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "create_revision": {
+          "label": "Создать новую ревизию",
+          "description": "Картотека наследует параметры выбранной ревизии и выделяет следующий номер ревизии в том же семействе. Создание оставляет статус исходной ревизии прежним. Если имя Altium отсутствует или равно null, оно наследуется.",
+          "target": "board",
+          "result": "board",
+          "available": true,
+          "mode": "create",
+          "inputs": {
+            "altium_project_name": {
+              "label": "Проект Altium",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Altium project name",
+                "title": "Altium Project Name"
+              },
+              "required": false
+            },
+            "release_revision": {
+              "label": "Ревизия выпуска (rev:)",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 20,
+                    "pattern": "^\\d+(?:\\.\\d+)*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Manually entered Board release revision",
+                "title": "Release Revision"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "altium_project_name": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Altium project name",
+                "title": "Altium Project Name"
+              },
+              "release_revision": {
+                "anyOf": [
+                  {
+                    "maxLength": 20,
+                    "pattern": "^\\d+(?:\\.\\d+)*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Manually entered Board release revision",
+                "title": "Release Revision"
+              }
+            },
+            "additionalProperties": false
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": true
+        },
+        "update": {
+          "label": "Изменить ревизию и начальное исполнение",
+          "description": "Начальное исполнение хранит описание на ревизии самой платы.",
+          "target": "board",
+          "result": "board",
+          "available": true,
+          "mode": "update",
+          "inputs": {
+            "name": {
+              "label": "Наименование",
+              "schema": {
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "required": false
+            },
+            "quantity_stock": {
+              "label": "На складе",
+              "schema": {
+                "title": "Quantity Stock",
+                "maximum": 999999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "required": false
+            },
+            "quantity_ordered": {
+              "label": "Заказано",
+              "schema": {
+                "title": "Quantity Ordered",
+                "maximum": 999999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "required": false
+            },
+            "quantity_production": {
+              "label": "В производстве",
+              "schema": {
+                "title": "Quantity Production",
+                "maximum": 999999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "required": false
+            },
+            "comment": {
+              "label": "Комментарий",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Comment"
+              },
+              "required": false
+            },
+            "initial_execution_description": {
+              "label": "Описание начального исполнения",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Initial Execution Description"
+              },
+              "required": false
+            },
+            "altium_project_name": {
+              "label": "Проект Altium",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Altium Project Name"
+              },
+              "required": false
+            },
+            "release_revision": {
+              "label": "Ревизия выпуска (rev:)",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 20,
+                    "pattern": "^\\d+(?:\\.\\d+)*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Release Revision"
+              },
+              "required": false
+            },
+            "altium_link": {
+              "label": "Ссылка Altium",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Altium Link"
+              },
+              "required": false
+            },
+            "legacy_designation": {
+              "label": "Ранее выданное обозначение",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Legacy Designation"
+              },
+              "required": false
+            },
+            "textolite_name": {
+              "label": "Наименование текстолита",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Textolite Name"
+              },
+              "required": false
+            },
+            "revision_name": {
+              "label": "Название ревизии",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Revision Name"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "quantity_stock": {
+                "title": "Quantity Stock",
+                "maximum": 999999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "quantity_ordered": {
+                "title": "Quantity Ordered",
+                "maximum": 999999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "quantity_production": {
+                "title": "Quantity Production",
+                "maximum": 999999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "comment": {
+                "anyOf": [
+                  {
+                    "maxLength": 1000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Comment"
+              },
+              "initial_execution_description": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Initial Execution Description"
+              },
+              "altium_project_name": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Altium Project Name"
+              },
+              "release_revision": {
+                "anyOf": [
+                  {
+                    "maxLength": 20,
+                    "pattern": "^\\d+(?:\\.\\d+)*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Release Revision"
+              },
+              "altium_link": {
+                "anyOf": [
+                  {
+                    "maxLength": 500,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Altium Link"
+              },
+              "legacy_designation": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Legacy Designation"
+              },
+              "textolite_name": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Textolite Name"
+              },
+              "revision_name": {
+                "anyOf": [
+                  {
+                    "maxLength": 200,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Revision Name"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "update_family": {
+          "label": "Изменить семейство плат",
+          "description": "Изменяет общие поля семейства. Правка эскизного обозначения может изменить номер семейства и очистить ручные обозначения его ревизий.",
+          "target": "board",
+          "result": "board",
+          "available": true,
+          "mode": "update",
+          "inputs": {
+            "name": {
+              "label": "Наименование",
+              "schema": {
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "required": false
+            },
+            "designation": {
+              "label": "Обозначение",
+              "schema": {
+                "title": "Designation",
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "designation": {
+                "title": "Designation",
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [
+            {
+              "when": {
+                "side_effect": "renumber_family"
+              },
+              "required_action_grants": {
+                "board.renumber_family": [
+                  "board_number"
+                ]
+              }
+            },
+            {
+              "when": {
+                "side_effect": "clear_manual_designation"
+              },
+              "required_action_grants": {
+                "board.update": [
+                  "legacy_designation"
+                ]
+              }
+            }
+          ],
+          "allow_empty_grant": false
+        },
+        "renumber": {
+          "label": "Вручную изменить номер платы или ревизии",
+          "description": "Изменяет номер или ревизию отдельной незарегистрированной платы. Проверяет уникальность пары номера и ревизии в проекте.",
+          "target": "board",
+          "result": "board",
+          "available": true,
+          "mode": "action",
+          "inputs": {
+            "board_number": {
+              "label": "Номер платы",
+              "schema": {
+                "title": "Board Number",
+                "maximum": 99,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "required": false
+            },
+            "revision": {
+              "label": "Номер ревизии в картотеке",
+              "schema": {
+                "title": "Revision",
+                "maximum": 9,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "board_number": {
+                "title": "Board Number",
+                "maximum": 99,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "revision": {
+                "title": "Revision",
+                "maximum": 9,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "renumber_family": {
+          "label": "Изменить номер семейства плат",
+          "description": "Проверяет, что целевой номер семейства свободен. Перенумеровывает все ревизии, сохраняя присвоенные обозначения и связи ЕСКД.",
+          "target": "board",
+          "result": "board",
+          "available": true,
+          "mode": "action",
+          "inputs": {
+            "board_number": {
+              "label": "Номер платы",
+              "schema": {
+                "title": "Board Number",
+                "maximum": 99,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "required": true
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "board_number": {
+                "title": "Board Number",
+                "maximum": 99,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "board_number"
+            ]
+          },
+          "required": [
+            "board_number"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "renumber_registered_revision": {
+          "label": "Изменить номер ревизии платы ЕСКД",
+          "description": "Изменяет номер ревизии в зарегистрированном семействе без смены номера платы, номера выпуска или обозначений ЕСКД.",
+          "target": "board",
+          "result": "board",
+          "available": true,
+          "mode": "action",
+          "inputs": {
+            "revision": {
+              "label": "Номер ревизии в картотеке",
+              "schema": {
+                "title": "Revision",
+                "maximum": 9,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "required": true
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "revision": {
+                "title": "Revision",
+                "maximum": 9,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "revision"
+            ]
+          },
+          "required": [
+            "revision"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "set_status": {
+          "label": "Перевести плату в другой статус",
+          "description": "Статус разрешён отдельным действием и влияет на доступность записи.",
+          "target": "board",
+          "result": "board",
+          "available": true,
+          "mode": "action",
+          "inputs": {
+            "status": {
+              "label": "Статус платы",
+              "schema": {
+                "description": "Board status enum.",
+                "enum": [
+                  "development",
+                  "ordered",
+                  "received",
+                  "production",
+                  "archive"
+                ],
+                "title": "BoardStatus",
+                "type": "string"
+              },
+              "required": true
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "description": "Board status enum.",
+                "enum": [
+                  "development",
+                  "ordered",
+                  "received",
+                  "production",
+                  "archive"
+                ],
+                "title": "BoardStatus",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "status"
+            ]
+          },
+          "required": [
+            "status"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "create_textolite": {
+          "label": "Назначить обозначение текстолита",
+          "description": "Классификатор определяет код ЕСКД по параметрам платы, картотека выделяет порядковый номер.",
+          "target": "board",
+          "result": "eskd_entry",
+          "available": true,
+          "mode": "action",
+          "inputs": {
+            "base_type": {
+              "label": "Тип основания",
+              "schema": {
+                "enum": [
+                  "rigid",
+                  "flexible"
+                ],
+                "title": "Base Type",
+                "type": "string"
+              },
+              "required": true
+            },
+            "contour_type": {
+              "label": "Форма контура",
+              "schema": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "straight",
+                      "curved"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Contour Type"
+              },
+              "required": false
+            },
+            "side_type": {
+              "label": "Слойность",
+              "schema": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "single",
+                      "double",
+                      "multi"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Side Type"
+              },
+              "required": false
+            },
+            "layer_count": {
+              "label": "Число слоёв",
+              "schema": {
+                "anyOf": [
+                  {
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Layer Count"
+              },
+              "required": false
+            },
+            "contour_convexity": {
+              "label": "Выпуклость контура",
+              "schema": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "convex",
+                      "concave"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Contour Convexity"
+              },
+              "required": false
+            },
+            "width_mm": {
+              "label": "Ширина, мм",
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Width Mm"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "base_type": {
+                "enum": [
+                  "rigid",
+                  "flexible"
+                ],
+                "title": "Base Type",
+                "type": "string"
+              },
+              "contour_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "straight",
+                      "curved"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Contour Type"
+              },
+              "side_type": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "single",
+                      "double",
+                      "multi"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Side Type"
+              },
+              "layer_count": {
+                "anyOf": [
+                  {
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Layer Count"
+              },
+              "contour_convexity": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "convex",
+                      "concave"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Contour Convexity"
+              },
+              "width_mm": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Width Mm"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "base_type"
+            ]
+          },
+          "required": [
+            "base_type"
+          ],
+          "required_any": [],
+          "input_options": [
+            [
+              "contour_type",
+              "width_mm"
+            ],
+            [
+              "contour_type",
+              "side_type",
+              "contour_convexity"
+            ],
+            [
+              "side_type",
+              "layer_count",
+              "width_mm"
+            ]
+          ],
+          "conditions": [
+            {
+              "when": {
+                "base_type": "rigid"
+              },
+              "required": [
+                "side_type"
+              ]
+            },
+            {
+              "when": {
+                "base_type": "flexible"
+              },
+              "required": [
+                "contour_type"
+              ]
+            },
+            {
+              "when": {
+                "side_type": "multi"
+              },
+              "required": [
+                "layer_count",
+                "width_mm"
+              ],
+              "minimum": {
+                "layer_count": 3
+              }
+            },
+            {
+              "when": {
+                "contour_type": "straight"
+              },
+              "required": [
+                "width_mm"
+              ]
+            },
+            {
+              "when": {
+                "contour_type": "curved"
+              },
+              "required": [
+                "side_type",
+                "contour_convexity"
+              ]
+            }
+          ],
+          "allow_empty_grant": false
+        }
+      }
+    },
+    "board_execution": {
+      "label": "Номерные исполнения плат",
+      "fields": {
+        "description": {
+          "label": "Описание",
+          "schema": {
+            "title": "Description",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "execution_number": {
+          "label": "Номер исполнения",
+          "schema": {
+            "title": "Execution Number",
+            "type": "integer"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "designation": {
+          "label": "Обозначение",
+          "schema": {
+            "title": "Designation",
+            "type": "string"
+          },
+          "classification": "computed",
+          "readable": true,
+          "write_reason": "Формируется из обозначения платы и board_execution.update.execution_number."
+        },
+        "created_at": {
+          "label": "Создано",
+          "schema": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "classification": "system",
+          "readable": true,
+          "write_reason": "Служебное поле истории и атрибуции."
+        },
+        "updated_at": {
+          "label": "Изменено",
+          "schema": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "classification": "system",
+          "readable": true,
+          "write_reason": "Служебное поле истории и атрибуции."
+        },
+        "board_id": {
+          "label": "Ревизия платы",
+          "schema": {
+            "format": "uuid",
+            "title": "Board Id",
+            "type": "string"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Связь задаётся отдельным действием над составом или владельцем."
+        },
+        "id": {
+          "label": "Идентификатор",
+          "schema": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "used_in_products": {
+          "label": "Применяемость в изделиях",
+          "schema": {
+            "items": {
+              "description": "Product/project where this board revision is used.",
+              "properties": {
+                "product_id": {
+                  "format": "uuid",
+                  "title": "Product Id",
+                  "type": "string"
+                },
+                "product_decimal_number": {
+                  "title": "Product Decimal Number",
+                  "type": "string"
+                },
+                "product_name": {
+                  "title": "Product Name",
+                  "type": "string"
+                },
+                "project_id": {
+                  "format": "uuid",
+                  "title": "Project Id",
+                  "type": "string"
+                },
+                "project_number": {
+                  "title": "Project Number",
+                  "type": "integer"
+                },
+                "project_name": {
+                  "title": "Project Name",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "product_id",
+                "product_decimal_number",
+                "product_name",
+                "project_id",
+                "project_number",
+                "project_name"
+              ],
+              "title": "BoardProductUsage",
+              "type": "object"
+            },
+            "title": "Used In Products",
+            "type": "array"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "created_by_username": {
+          "label": "Создал пользователь",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Created By Username"
+          },
+          "classification": "system",
+          "readable": false,
+          "reason": "Служебное поле истории и атрибуции.",
+          "write_reason": "Служебное поле истории и атрибуции."
+        }
+      },
+      "actions": {
+        "create": {
+          "label": "Создать исполнение платы",
+          "description": "Суффикс 01–99 выделяет картотека.",
+          "target": "board",
+          "result": "board_execution",
+          "available": true,
+          "mode": "create",
+          "inputs": {
+            "description": {
+              "label": "Описание",
+              "schema": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "title": "Description",
+                "type": "string"
+              },
+              "required": true
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "title": "Description",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "description"
+            ]
+          },
+          "required": [
+            "description"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "update": {
+          "label": "Изменить исполнение платы",
+          "description": "Номер можно изменить на свободный. Нулевое исполнение редактируется через плату.",
+          "target": "board_execution",
+          "result": "board_execution",
+          "available": true,
+          "mode": "update",
+          "inputs": {
+            "execution_number": {
+              "label": "Номер исполнения",
+              "schema": {
+                "title": "Execution Number",
+                "maximum": 99,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "required": false
+            },
+            "description": {
+              "label": "Описание",
+              "schema": {
+                "title": "Description",
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "execution_number": {
+                "title": "Execution Number",
+                "maximum": 99,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "description": {
+                "title": "Description",
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        }
+      }
+    },
+    "product": {
+      "label": "Карточки изделий",
+      "fields": {
+        "decimal_number": {
+          "label": "Децимальный номер изделия",
+          "schema": {
+            "title": "Decimal Number",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "name": {
+          "label": "Наименование",
+          "schema": {
+            "title": "Name",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "created_at": {
+          "label": "Создано",
+          "schema": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "classification": "system",
+          "readable": true,
+          "write_reason": "Служебное поле истории и атрибуции."
+        },
+        "updated_at": {
+          "label": "Изменено",
+          "schema": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "classification": "system",
+          "readable": true,
+          "write_reason": "Служебное поле истории и атрибуции."
+        },
+        "registry_entry_id": {
+          "label": "Связанная запись ЕСКД",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registry Entry Id"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Связь задаётся отдельным действием над составом или владельцем."
+        },
+        "id": {
+          "label": "Идентификатор",
+          "schema": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "project_id": {
+          "label": "Проект",
+          "schema": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        }
+      },
+      "actions": {
+        "create": {
+          "label": "Создать карточку изделия",
+          "description": "Явный децимальный номер должен быть доступен. Связанная запись создаётся по правилам изделия.",
+          "target": "project",
+          "result": "product",
+          "available": true,
+          "mode": "create",
+          "inputs": {
+            "decimal_number": {
+              "label": "Децимальный номер изделия",
+              "schema": {
+                "maxLength": 100,
+                "minLength": 1,
+                "title": "Decimal Number",
+                "type": "string"
+              },
+              "required": true
+            },
+            "name": {
+              "label": "Наименование",
+              "schema": {
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "required": true
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "decimal_number": {
+                "maxLength": 100,
+                "minLength": 1,
+                "title": "Decimal Number",
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "decimal_number",
+              "name"
+            ]
+          },
+          "required": [
+            "decimal_number",
+            "name"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "update": {
+          "label": "Изменить карточку изделия",
+          "description": "Проверяет уникальность и обновляет данные связанной записи ЕСКД.",
+          "target": "product",
+          "result": "product",
+          "available": true,
+          "mode": "update",
+          "inputs": {
+            "decimal_number": {
+              "label": "Децимальный номер изделия",
+              "schema": {
+                "title": "Decimal Number",
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              "required": false
+            },
+            "name": {
+              "label": "Наименование",
+              "schema": {
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "decimal_number": {
+                "title": "Decimal Number",
+                "maxLength": 100,
+                "minLength": 1,
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "maxLength": 200,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "add_assembly": {
+          "label": "Включить сборку в изделие",
+          "description": "Для изделия ЕСКД. Если состав добавляет отсутствующие связи плат, требуются права на плату и количество в product_board.add.",
+          "target": "product",
+          "result": "product",
+          "available": true,
+          "mode": "action",
+          "inputs": {
+            "assembly_id": {
+              "label": "Связанная сборка",
+              "schema": {
+                "format": "uuid",
+                "title": "Assembly Id",
+                "type": "string"
+              },
+              "required": true
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "assembly_id": {
+                "format": "uuid",
+                "title": "Assembly Id",
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "assembly_id"
+            ]
+          },
+          "required": [
+            "assembly_id"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [
+            {
+              "when": {
+                "side_effect": "add_product_board"
+              },
+              "required_action_grants": {
+                "product_board.add": [
+                  "board_id",
+                  "quantity"
+                ]
+              }
+            }
+          ],
+          "allow_empty_grant": false
+        }
+      }
+    },
+    "product_board": {
+      "label": "Позиции плат в изделии",
+      "fields": {
+        "quantity": {
+          "label": "Количество",
+          "schema": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "created_at": {
+          "label": "Создано",
+          "schema": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "classification": "system",
+          "readable": true,
+          "write_reason": "Служебное поле истории и атрибуции."
+        },
+        "product_id": {
+          "label": "Изделие",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Изделие выбирается целью product_board.add или product_board.remove."
+        },
+        "board_id": {
+          "label": "Ревизия платы",
+          "schema": {
+            "format": "uuid",
+            "title": "Board Id",
+            "type": "string"
+          },
+          "classification": "reference",
+          "readable": true
+        },
+        "execution_id": {
+          "label": "Исполнение",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Execution Id"
+          },
+          "classification": "reference",
+          "readable": true
+        },
+        "id": {
+          "label": "Идентификатор",
+          "schema": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "project_id": {
+          "label": "Проект",
+          "schema": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "assembly_id": {
+          "label": "Связанная сборка",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assembly Id"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "assembly_ids": {
+          "label": "Связанные сборки",
+          "schema": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "title": "Assembly Ids",
+            "type": "array"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "project_number": {
+          "label": "Номер связанного проекта",
+          "schema": {
+            "title": "Project Number",
+            "type": "integer"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "project_name": {
+          "label": "Название связанного проекта",
+          "schema": {
+            "title": "Project Name",
+            "type": "string"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "board_number": {
+          "label": "Номер платы",
+          "schema": {
+            "title": "Board Number",
+            "type": "integer"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "name": {
+          "label": "Наименование",
+          "schema": {
+            "title": "Name",
+            "type": "string"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "revision": {
+          "label": "Номер ревизии в картотеке",
+          "schema": {
+            "title": "Revision",
+            "type": "integer"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "assembly_designation": {
+          "label": "Обозначение сборки",
+          "schema": {
+            "title": "Assembly Designation",
+            "type": "string"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "pcb_designation": {
+          "label": "Обозначение текстолита",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pcb Designation"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "altium_project_name": {
+          "label": "Проект Altium",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Altium Project Name"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "execution_number": {
+          "label": "Номер исполнения",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Execution Number"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "execution_designation": {
+          "label": "Обозначение связанного исполнения",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Execution Designation"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "execution_description": {
+          "label": "Описание связанного исполнения",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Execution Description"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        }
+      },
+      "actions": {
+        "add": {
+          "label": "Добавить плату в изделие",
+          "description": "Исполнение должно принадлежать указанной ревизии. Без исполнения используется начальное.",
+          "target": "product",
+          "result": "product_board",
+          "available": true,
+          "mode": "create",
+          "inputs": {
+            "board_id": {
+              "label": "Ревизия платы",
+              "schema": {
+                "format": "uuid",
+                "title": "Board Id",
+                "type": "string"
+              },
+              "required": true
+            },
+            "execution_id": {
+              "label": "Исполнение",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Execution Id"
+              },
+              "required": false
+            },
+            "quantity": {
+              "label": "Количество",
+              "schema": {
+                "default": 1,
+                "maximum": 999999,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "board_id": {
+                "format": "uuid",
+                "title": "Board Id",
+                "type": "string"
+              },
+              "execution_id": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Execution Id"
+              },
+              "quantity": {
+                "default": 1,
+                "maximum": 999999,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "board_id"
+            ]
+          },
+          "required": [
+            "board_id"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "set_quantity": {
+          "label": "Изменить количество в позиции",
+          "description": "Цель — существующая позиция с конкретной платой и исполнением.",
+          "target": "product_board",
+          "result": "product_board",
+          "available": true,
+          "mode": "update",
+          "inputs": {
+            "quantity": {
+              "label": "Количество",
+              "schema": {
+                "maximum": 999999,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "required": true
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "quantity": {
+                "maximum": 999999,
+                "minimum": 1,
+                "title": "Quantity",
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "quantity"
+            ]
+          },
+          "required": [
+            "quantity"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        },
+        "remove": {
+          "label": "Убрать плату из изделия",
+          "description": "Удаляет связь с конкретной ревизией и исполнением. Без исполнения используется начальное. Плата и изделие сохраняются.",
+          "target": "product",
+          "result": "product",
+          "available": true,
+          "mode": "action",
+          "inputs": {
+            "board_id": {
+              "label": "Ревизия платы",
+              "schema": {
+                "format": "uuid",
+                "title": "Board Id",
+                "type": "string"
+              },
+              "required": true
+            },
+            "execution_id": {
+              "label": "Исполнение",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Execution Id"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "board_id": {
+                "format": "uuid",
+                "title": "Board Id",
+                "type": "string"
+              },
+              "execution_id": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Execution Id"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "board_id"
+            ]
+          },
+          "required": [
+            "board_id"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        }
+      }
+    },
+    "eskd_entry": {
+      "label": "Реестр ЕСКД: комплексы, изделия, сборки, детали и платы",
+      "fields": {
+        "entity_type": {
+          "label": "Тип объекта ЕСКД",
+          "schema": {
+            "enum": [
+              "complex",
+              "product",
+              "assembly",
+              "detail",
+              "board"
+            ],
+            "title": "Entity Type",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "numbering": {
+          "label": "Тип нумерации",
+          "schema": {
+            "enum": [
+              "eskd",
+              "sketch"
+            ],
+            "title": "Numbering",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "name": {
+          "label": "Наименование",
+          "schema": {
+            "title": "Name",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "internal_designation": {
+          "label": "Внутреннее обозначение",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Internal Designation"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "sketch_designation": {
+          "label": "Эскизный номер",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sketch Designation"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "surname": {
+          "label": "Кто выдал номер",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Surname"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "comment": {
+          "label": "Комментарий",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "issued_on": {
+          "label": "Дата выдачи",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Issued On"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "board_number": {
+          "label": "Номер платы",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Board Number"
+          },
+          "classification": "computed",
+          "readable": true,
+          "write_reason": "Номер связанной платы задаётся через board.renumber_family.board_number."
+        },
+        "created_at": {
+          "label": "Создано",
+          "schema": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "classification": "system",
+          "readable": true,
+          "write_reason": "Служебное поле истории и атрибуции."
+        },
+        "updated_at": {
+          "label": "Изменено",
+          "schema": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "classification": "system",
+          "readable": true,
+          "write_reason": "Служебное поле истории и атрибуции."
+        },
+        "parent_id": {
+          "label": "Входит в состав",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "classification": "reference",
+          "readable": true
+        },
+        "product_id": {
+          "label": "Изделие",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Id"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Связь задаётся отдельным действием над составом или владельцем."
+        },
+        "board_id": {
+          "label": "Ревизия платы",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Board Id"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Связь задаётся отдельным действием над составом или владельцем."
+        },
+        "id": {
+          "label": "Идентификатор",
+          "schema": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "project_id": {
+          "label": "Проект",
+          "schema": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "project_number": {
+          "label": "Номер связанного проекта",
+          "schema": {
+            "title": "Project Number",
+            "type": "integer"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "project_name": {
+          "label": "Название связанного проекта",
+          "schema": {
+            "title": "Project Name",
+            "type": "string"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "parent": {
+          "label": "Родительская запись",
+          "schema": {
+            "anyOf": [
+              {
+                "properties": {
+                  "id": {
+                    "format": "uuid",
+                    "title": "Id",
+                    "type": "string"
+                  },
+                  "entity_type": {
+                    "enum": [
+                      "complex",
+                      "product",
+                      "assembly",
+                      "detail",
+                      "board"
+                    ],
+                    "title": "Entity Type",
+                    "type": "string"
+                  },
+                  "name": {
+                    "title": "Name",
+                    "type": "string"
+                  },
+                  "designation": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Designation"
+                  }
+                },
+                "required": [
+                  "id",
+                  "entity_type",
+                  "name",
+                  "designation"
+                ],
+                "title": "EskdParentResponse",
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "executions": {
+          "label": "Исполнения",
+          "schema": {
+            "items": {
+              "anyOf": [
+                {
+                  "properties": {
+                    "execution_number": {
+                      "maximum": 99,
+                      "minimum": 0,
+                      "title": "Execution Number",
+                      "type": "integer"
+                    },
+                    "name": {
+                      "maxLength": 255,
+                      "minLength": 1,
+                      "title": "Name",
+                      "type": "string"
+                    },
+                    "issued_on": {
+                      "anyOf": [
+                        {
+                          "format": "date",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Issued On"
+                    },
+                    "id": {
+                      "format": "uuid",
+                      "title": "Id",
+                      "type": "string"
+                    },
+                    "entry_id": {
+                      "format": "uuid",
+                      "title": "Entry Id",
+                      "type": "string"
+                    },
+                    "designation": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "title": "Designation"
+                    },
+                    "comment": {
+                      "anyOf": [
+                        {
+                          "maxLength": 2000,
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Comment"
+                    }
+                  },
+                  "required": [
+                    "execution_number",
+                    "name",
+                    "id",
+                    "entry_id",
+                    "designation"
+                  ],
+                  "title": "EskdEntryExecutionResponse",
+                  "type": "object"
+                },
+                {
+                  "properties": {
+                    "execution_number": {
+                      "maximum": 99,
+                      "minimum": 0,
+                      "title": "Execution Number",
+                      "type": "integer"
+                    },
+                    "name": {
+                      "maxLength": 255,
+                      "minLength": 1,
+                      "title": "Name",
+                      "type": "string"
+                    },
+                    "issued_on": {
+                      "anyOf": [
+                        {
+                          "format": "date",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Issued On"
+                    }
+                  },
+                  "required": [
+                    "execution_number",
+                    "name"
+                  ],
+                  "title": "EskdEntryExecutionData",
+                  "type": "object"
+                }
+              ]
+            },
+            "title": "Executions",
+            "type": "array"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "designations": {
+          "label": "Набор обозначений",
+          "schema": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "main",
+                    "assembly",
+                    "pcb"
+                  ],
+                  "title": "Kind",
+                  "type": "string"
+                },
+                "code": {
+                  "title": "Code",
+                  "type": "string"
+                },
+                "serial_number": {
+                  "title": "Serial Number",
+                  "type": "integer"
+                },
+                "designation": {
+                  "title": "Designation",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "code",
+                "serial_number",
+                "designation"
+              ],
+              "title": "EskdDesignationResponse",
+              "type": "object"
+            },
+            "title": "Designations",
+            "type": "array"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Набор обозначений меняется через eskd_entry.assign_designations.designations."
+        },
+        "class_codes": {
+          "label": "Коды классов ЕСКД",
+          "schema": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Class Codes",
+            "type": "array"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "created_by_username": {
+          "label": "Создал пользователь",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By Username"
+          },
+          "classification": "system",
+          "readable": false,
+          "reason": "Служебное поле истории и атрибуции.",
+          "write_reason": "Служебное поле истории и атрибуции."
+        }
+      },
+      "actions": {
+        "create": {
+          "label": "Создать запись ЕСКД",
+          "description": "Картотека выделяет порядковый номер. Эскизный режим доступен изделиям и сборкам. Текстолит назначается после создания платы.",
+          "target": "project",
+          "result": "eskd_entry",
+          "available": true,
+          "mode": "create",
+          "inputs": {
+            "entity_type": {
+              "label": "Тип объекта ЕСКД",
+              "schema": {
+                "enum": [
+                  "complex",
+                  "product",
+                  "assembly",
+                  "detail",
+                  "board"
+                ],
+                "title": "Entity Type",
+                "type": "string"
+              },
+              "required": true
+            },
+            "numbering": {
+              "label": "Тип нумерации",
+              "schema": {
+                "default": "eskd",
+                "enum": [
+                  "eskd",
+                  "sketch"
+                ],
+                "title": "Numbering",
+                "type": "string"
+              },
+              "required": false
+            },
+            "name": {
+              "label": "Наименование",
+              "schema": {
+                "maxLength": 255,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "required": true
+            },
+            "internal_designation": {
+              "label": "Внутреннее обозначение",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Internal Designation"
+              },
+              "required": false
+            },
+            "surname": {
+              "label": "Кто выдал номер",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Surname"
+              },
+              "required": false
+            },
+            "code": {
+              "label": "Код ЕСКД",
+              "schema": {
+                "anyOf": [
+                  {
+                    "pattern": "^\\d{6}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Code"
+              },
+              "required": false
+            },
+            "assembly_code": {
+              "label": "Код ЕСКД сборки платы",
+              "schema": {
+                "anyOf": [
+                  {
+                    "pattern": "^\\d{6}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Assembly Code"
+              },
+              "required": false
+            },
+            "sketch_designation": {
+              "label": "Эскизный номер",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Sketch Designation"
+              },
+              "required": false
+            },
+            "parent_id": {
+              "label": "Входит в состав",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Parent Id"
+              },
+              "required": false
+            },
+            "comment": {
+              "label": "Комментарий",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Comment"
+              },
+              "required": false
+            },
+            "release_revision": {
+              "label": "Ревизия выпуска (rev:)",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 20,
+                    "pattern": "^\\d+(?:\\.\\d+)*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Release Revision"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "entity_type": {
+                "enum": [
+                  "complex",
+                  "product",
+                  "assembly",
+                  "detail",
+                  "board"
+                ],
+                "title": "Entity Type",
+                "type": "string"
+              },
+              "numbering": {
+                "default": "eskd",
+                "enum": [
+                  "eskd",
+                  "sketch"
+                ],
+                "title": "Numbering",
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 255,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "internal_designation": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Internal Designation"
+              },
+              "surname": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Surname"
+              },
+              "code": {
+                "anyOf": [
+                  {
+                    "pattern": "^\\d{6}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Code"
+              },
+              "assembly_code": {
+                "anyOf": [
+                  {
+                    "pattern": "^\\d{6}$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Assembly Code"
+              },
+              "sketch_designation": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Sketch Designation"
+              },
+              "parent_id": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Parent Id"
+              },
+              "comment": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Comment"
+              },
+              "release_revision": {
+                "anyOf": [
+                  {
+                    "maxLength": 20,
+                    "pattern": "^\\d+(?:\\.\\d+)*$",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Release Revision"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "entity_type",
+              "name"
+            ]
+          },
+          "required": [
+            "entity_type",
+            "name"
+          ],
+          "required_any": [
+            [
+              "code",
+              "assembly_code",
+              "sketch_designation"
+            ]
+          ],
+          "input_options": [],
+          "conditions": [
+            {
+              "when": {
+                "entity_type": "board"
+              },
+              "required": [
+                "assembly_code"
+              ]
+            },
+            {
+              "when": {
+                "side_effect": "add_product_board"
+              },
+              "required_action_grants": {
+                "product_board.add": [
+                  "board_id",
+                  "quantity"
+                ]
+              }
+            },
+            {
+              "when": {
+                "side_effect": "add_assembly_board"
+              },
+              "required_action_grants": {
+                "assembly_composition.replace": [
+                  "items",
+                  "items.board_id",
+                  "items.quantity"
+                ]
+              }
+            },
+            {
+              "when": {
+                "entity_type": [
+                  "product",
+                  "assembly"
+                ],
+                "numbering": "sketch"
+              },
+              "required": [
+                "sketch_designation"
+              ]
+            },
+            {
+              "when": {
+                "entity_type": [
+                  "complex",
+                  "product",
+                  "assembly",
+                  "detail"
+                ],
+                "numbering": "eskd"
+              },
+              "required": [
+                "code"
+              ]
+            }
+          ],
+          "allow_empty_grant": false
+        },
+        "update": {
+          "label": "Изменить сведения записи ЕСКД",
+          "description": "Допустимость родителя зависит от вида записи и состояния проекта. Дата выдачи применима к записи ЕСКД. Если указанный родитель создаёт отсутствующую связь платы в изделии, проверяются права на эту связь.",
+          "target": "eskd_entry",
+          "result": "eskd_entry",
+          "available": true,
+          "mode": "update",
+          "inputs": {
+            "name": {
+              "label": "Наименование",
+              "schema": {
+                "maxLength": 255,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "required": false
+            },
+            "internal_designation": {
+              "label": "Внутреннее обозначение",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Internal Designation"
+              },
+              "required": false
+            },
+            "surname": {
+              "label": "Кто выдал номер",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Surname"
+              },
+              "required": false
+            },
+            "comment": {
+              "label": "Комментарий",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Comment"
+              },
+              "required": false
+            },
+            "issued_on": {
+              "label": "Дата выдачи",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Issued On"
+              },
+              "required": false
+            },
+            "parent_id": {
+              "label": "Входит в состав",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Parent Id"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "maxLength": 255,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "internal_designation": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Internal Designation"
+              },
+              "surname": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Surname"
+              },
+              "comment": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Comment"
+              },
+              "issued_on": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Issued On"
+              },
+              "parent_id": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Parent Id"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [
+            {
+              "when": {
+                "side_effect": "add_product_board"
+              },
+              "required_action_grants": {
+                "product_board.add": [
+                  "board_id",
+                  "quantity"
+                ]
+              }
+            }
+          ],
+          "allow_empty_grant": false
+        },
+        "assign_designations": {
+          "label": "Изменить нумерацию и обозначения",
+          "description": "Картотека проверяет типы обозначений, уникальность и занятые номера. Для удаления позиции требуются права на её вид, код и порядковый номер.",
+          "target": "eskd_entry",
+          "result": "eskd_entry",
+          "available": true,
+          "mode": "action",
+          "inputs": {
+            "numbering": {
+              "label": "Тип нумерации",
+              "schema": {
+                "enum": [
+                  "eskd",
+                  "sketch"
+                ],
+                "title": "Numbering",
+                "type": "string"
+              },
+              "required": false
+            },
+            "sketch_designation": {
+              "label": "Эскизный номер",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Sketch Designation"
+              },
+              "required": false
+            },
+            "designations": {
+              "label": "Набор обозначений",
+              "schema": {
+                "items": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "main",
+                        "assembly",
+                        "pcb"
+                      ],
+                      "title": "Kind",
+                      "type": "string"
+                    },
+                    "code": {
+                      "pattern": "^\\d{6}$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "serial_number": {
+                      "maximum": 999,
+                      "minimum": 1,
+                      "title": "Serial Number",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "code",
+                    "serial_number"
+                  ],
+                  "title": "EskdDesignationUpdate",
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "maxItems": 3,
+                "title": "Designations",
+                "type": "array"
+              },
+              "required": false
+            },
+            "designations.kind": {
+              "label": "Вид обозначения",
+              "schema": {
+                "enum": [
+                  "main",
+                  "assembly",
+                  "pcb"
+                ],
+                "title": "Kind",
+                "type": "string"
+              },
+              "required": true
+            },
+            "designations.code": {
+              "label": "Код ЕСКД",
+              "schema": {
+                "pattern": "^\\d{6}$",
+                "title": "Code",
+                "type": "string"
+              },
+              "required": true
+            },
+            "designations.serial_number": {
+              "label": "Порядковый номер ЕСКД",
+              "schema": {
+                "maximum": 999,
+                "minimum": 1,
+                "title": "Serial Number",
+                "type": "integer"
+              },
+              "required": true
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "numbering": {
+                "enum": [
+                  "eskd",
+                  "sketch"
+                ],
+                "title": "Numbering",
+                "type": "string"
+              },
+              "sketch_designation": {
+                "anyOf": [
+                  {
+                    "maxLength": 100,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Sketch Designation"
+              },
+              "designations": {
+                "items": {
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "main",
+                        "assembly",
+                        "pcb"
+                      ],
+                      "title": "Kind",
+                      "type": "string"
+                    },
+                    "code": {
+                      "pattern": "^\\d{6}$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "serial_number": {
+                      "maximum": 999,
+                      "minimum": 1,
+                      "title": "Serial Number",
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "code",
+                    "serial_number"
+                  ],
+                  "title": "EskdDesignationUpdate",
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "maxItems": 3,
+                "title": "Designations",
+                "type": "array"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [
+            {
+              "when": {
+                "removes_existing_designation": true
+              },
+              "required_grants": [
+                "designations.kind",
+                "designations.code",
+                "designations.serial_number"
+              ]
+            }
+          ],
+          "allow_empty_grant": false
+        },
+        "move_or_retype": {
+          "label": "Перенести запись в другой проект или изменить тип",
+          "description": "Требуется доступ к исходному и целевому проектам. Ограничения ЕСКД на родителя, состав и связанные объекты сохраняются.",
+          "target": "eskd_entry",
+          "result": "eskd_entry",
+          "available": true,
+          "mode": "action",
+          "inputs": {
+            "project_id": {
+              "label": "Проект",
+              "schema": {
+                "title": "Project Id",
+                "format": "uuid",
+                "type": "string"
+              },
+              "required": false
+            },
+            "entity_type": {
+              "label": "Тип объекта ЕСКД",
+              "schema": {
+                "title": "Entity Type",
+                "enum": [
+                  "complex",
+                  "product",
+                  "assembly",
+                  "detail",
+                  "board"
+                ],
+                "type": "string"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "title": "Project Id",
+                "format": "uuid",
+                "type": "string"
+              },
+              "entity_type": {
+                "title": "Entity Type",
+                "enum": [
+                  "complex",
+                  "product",
+                  "assembly",
+                  "detail",
+                  "board"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        }
+      }
+    },
+    "designation": {
+      "label": "Обозначения ЕСКД",
+      "fields": {
+        "kind": {
+          "label": "Вид обозначения",
+          "schema": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true,
+          "write_reason": "Вид задаётся при создании строки через eskd_entry.assign_designations.designations.kind. Набор видов контролируется типом записи ЕСКД."
+        },
+        "code": {
+          "label": "Код ЕСКД",
+          "schema": {
+            "title": "Code",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "serial_number": {
+          "label": "Порядковый номер ЕСКД",
+          "schema": {
+            "title": "Serial Number",
+            "type": "integer"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "designation": {
+          "label": "Обозначение",
+          "schema": {
+            "title": "Designation",
+            "type": "string"
+          },
+          "classification": "computed",
+          "readable": true,
+          "write_reason": "Формируется из кода и порядкового номера, доступных через designation.update."
+        },
+        "entry_id": {
+          "label": "Запись ЕСКД",
+          "schema": {
+            "format": "uuid",
+            "title": "Entry Id",
+            "type": "string"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Связь задаётся отдельным действием над составом или владельцем."
+        },
+        "id": {
+          "label": "Идентификатор",
+          "schema": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        }
+      },
+      "actions": {
+        "update": {
+          "label": "Изменить код или порядковый номер",
+          "description": "Вид обозначения и связанные записи сохраняются. Картотека проверяет уникальность и обновляет применяемость обозначения.",
+          "target": "designation",
+          "result": "designation",
+          "available": true,
+          "mode": "update",
+          "inputs": {
+            "code": {
+              "label": "Код ЕСКД",
+              "schema": {
+                "title": "Code",
+                "pattern": "^\\d{6}$",
+                "type": "string"
+              },
+              "required": false
+            },
+            "serial_number": {
+              "label": "Порядковый номер ЕСКД",
+              "schema": {
+                "title": "Serial Number",
+                "maximum": 999,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "title": "Code",
+                "pattern": "^\\d{6}$",
+                "type": "string"
+              },
+              "serial_number": {
+                "title": "Serial Number",
+                "maximum": 999,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        }
+      }
+    },
+    "eskd_execution": {
+      "label": "Исполнения изделий и сборок ЕСКД",
+      "fields": {
+        "execution_number": {
+          "label": "Номер исполнения",
+          "schema": {
+            "title": "Execution Number",
+            "type": "integer"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "name": {
+          "label": "Наименование",
+          "schema": {
+            "title": "Name",
+            "type": "string"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "comment": {
+          "label": "Комментарий",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Comment"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "issued_on": {
+          "label": "Дата выдачи",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issued On"
+          },
+          "classification": "business",
+          "readable": true
+        },
+        "designation": {
+          "label": "Обозначение",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Designation"
+          },
+          "classification": "computed",
+          "readable": true,
+          "write_reason": "Формируется из обозначения родительской записи ЕСКД и номера исполнения."
+        },
+        "entry_id": {
+          "label": "Запись ЕСКД",
+          "schema": {
+            "format": "uuid",
+            "title": "Entry Id",
+            "type": "string"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Связь задаётся отдельным действием над составом или владельцем."
+        },
+        "id": {
+          "label": "Идентификатор",
+          "schema": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        }
+      },
+      "actions": {
+        "create": {
+          "label": "Создать исполнение ЕСКД",
+          "description": "Для изделия имя задаёт клиент. Имя сборки выводится из родительской записи.",
+          "target": "eskd_entry",
+          "result": "eskd_execution",
+          "available": true,
+          "mode": "create",
+          "inputs": {
+            "execution_number": {
+              "label": "Номер исполнения",
+              "schema": {
+                "maximum": 99,
+                "minimum": 1,
+                "title": "Execution Number",
+                "type": "integer"
+              },
+              "required": true
+            },
+            "name": {
+              "label": "Наименование",
+              "schema": {
+                "maxLength": 255,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "required": false
+            },
+            "comment": {
+              "label": "Комментарий",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Comment"
+              },
+              "required": false
+            },
+            "issued_on": {
+              "label": "Дата выдачи",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Issued On"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "execution_number": {
+                "maximum": 99,
+                "minimum": 1,
+                "title": "Execution Number",
+                "type": "integer"
+              },
+              "name": {
+                "maxLength": 255,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "comment": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Comment"
+              },
+              "issued_on": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Issued On"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "execution_number"
+            ]
+          },
+          "required": [
+            "execution_number"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [
+            {
+              "when": {
+                "target_entity_type": "product"
+              },
+              "required": [
+                "name"
+              ],
+              "excluded": [
+                "comment"
+              ]
+            },
+            {
+              "when": {
+                "target_entity_type": "assembly"
+              },
+              "excluded": [
+                "name"
+              ]
+            }
+          ],
+          "allow_empty_grant": false
+        },
+        "update": {
+          "label": "Изменить исполнение ЕСКД",
+          "description": "Для изделия доступны имя и дата выпуска, для сборки — комментарий и дата выпуска. Суффикс должен быть свободен.",
+          "target": "eskd_execution",
+          "result": "eskd_execution",
+          "available": true,
+          "mode": "update",
+          "inputs": {
+            "execution_number": {
+              "label": "Номер исполнения",
+              "schema": {
+                "maximum": 99,
+                "minimum": 1,
+                "title": "Execution Number",
+                "type": "integer"
+              },
+              "required": false
+            },
+            "name": {
+              "label": "Наименование",
+              "schema": {
+                "maxLength": 255,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "required": false
+            },
+            "comment": {
+              "label": "Комментарий",
+              "schema": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Comment"
+              },
+              "required": false
+            },
+            "issued_on": {
+              "label": "Дата выдачи",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Issued On"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "execution_number": {
+                "maximum": 99,
+                "minimum": 1,
+                "title": "Execution Number",
+                "type": "integer"
+              },
+              "name": {
+                "maxLength": 255,
+                "minLength": 1,
+                "title": "Name",
+                "type": "string"
+              },
+              "comment": {
+                "anyOf": [
+                  {
+                    "maxLength": 2000,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Comment"
+              },
+              "issued_on": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Issued On"
+              }
+            },
+            "additionalProperties": false,
+            "minProperties": 1
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [
+            {
+              "when": {
+                "target_entity_type": "product"
+              },
+              "excluded": [
+                "comment"
+              ]
+            },
+            {
+              "when": {
+                "target_entity_type": "assembly"
+              },
+              "excluded": [
+                "name"
+              ]
+            }
+          ],
+          "allow_empty_grant": false
+        }
+      }
+    },
+    "assembly_composition": {
+      "label": "Позиции состава сборки",
+      "fields": {
+        "quantity": {
+          "label": "Количество",
+          "schema": {
+            "title": "Quantity",
+            "type": "integer"
+          },
+          "classification": "business",
+          "readable": true,
+          "write_reason": "Количество задаётся через assembly_composition.replace.items.quantity."
+        },
+        "component_type": {
+          "label": "Тип компонента",
+          "schema": {
+            "default": "board",
+            "enum": [
+              "board",
+              "assembly"
+            ],
+            "title": "Component Type",
+            "type": "string"
+          },
+          "classification": "computed",
+          "readable": true,
+          "write_reason": "Определяется выбором board_id или nested_assembly_id в позиции состава."
+        },
+        "position": {
+          "label": "Порядок позиции",
+          "schema": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "classification": "computed",
+          "readable": true,
+          "write_reason": "Порядок определяется последовательностью элементов assembly_composition.replace.items."
+        },
+        "assembly_id": {
+          "label": "Связанная сборка",
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Сборка выбирается целью assembly_composition.replace."
+        },
+        "assembly_execution_id": {
+          "label": "Исполнение сборки-владельца",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Исполнение сборки выбирается через assembly_composition.replace.execution_id."
+        },
+        "board_id": {
+          "label": "Ревизия платы",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Board Id"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Ревизия платы задаётся через assembly_composition.replace.items.board_id."
+        },
+        "board_execution_id": {
+          "label": "Исполнение платы",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Board Execution Id"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Исполнение платы задаётся через assembly_composition.replace.items.board_execution_id."
+        },
+        "nested_assembly_id": {
+          "label": "Вложенная сборка",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Nested Assembly Id"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Вложенная сборка задаётся через assembly_composition.replace.items.nested_assembly_id."
+        },
+        "nested_assembly_execution_id": {
+          "label": "Исполнение вложенной сборки",
+          "schema": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Nested Assembly Execution Id"
+          },
+          "classification": "reference",
+          "readable": true,
+          "write_reason": "Исполнение вложенной сборки задаётся через assembly_composition.replace.items.nested_assembly_execution_id."
+        },
+        "id": {
+          "label": "Идентификатор",
+          "schema": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "classification": "protocol",
+          "readable": false,
+          "reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер.",
+          "write_reason": "Непрозрачный идентификатор или ссылка, которой управляет сервер."
+        },
+        "project_number": {
+          "label": "Номер связанного проекта",
+          "schema": {
+            "title": "Project Number",
+            "type": "integer"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "project_name": {
+          "label": "Название связанного проекта",
+          "schema": {
+            "title": "Project Name",
+            "type": "string"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "designation": {
+          "label": "Обозначение",
+          "schema": {
+            "title": "Designation",
+            "type": "string"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "board_name": {
+          "label": "Название связанной платы",
+          "schema": {
+            "title": "Board Name",
+            "type": "string"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        },
+        "execution_description": {
+          "label": "Описание связанного исполнения",
+          "schema": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Execution Description"
+          },
+          "classification": "relationship",
+          "readable": false,
+          "reason": "Значение принадлежит связанной записи и требует её собственных прав чтения.",
+          "write_reason": "Значение принадлежит связанной записи и требует её собственных прав чтения."
+        }
+      },
+      "actions": {
+        "replace": {
+          "label": "Заменить состав сборки",
+          "description": "Пустой список очищает состав. Пропущенные позиции удаляются. В существующей позиции пропуск значения сохраняет его. Для повторяющегося компонента укажите items.id из заменяемого исполнения. Добавление требует разрешения на количество даже при значении по умолчанию. При прежнем порядке тех же позиций сохранённые индексы не меняются. Удаление и изменение порядка или сохранённого индекса требуют разрешений на компонент, количество и указанное исполнение компонента. Недоступная позиция блокирует всю замену. При расхождении позиций со старыми связями плат замена прекращается. Изменение родительской записи ЕСКД и добавление платы в изделие также требуют разрешений на соответствующие действия и поля. Картотека проверяет соответствие исполнений, количество и циклы вложения.",
+          "target": "eskd_entry",
+          "result": "eskd_entry",
+          "available": true,
+          "mode": "action",
+          "inputs": {
+            "execution_id": {
+              "label": "Исполнение",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Execution Id"
+              },
+              "required": false
+            },
+            "items": {
+              "label": "Состав исполнения",
+              "schema": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "anyOf": [
+                        {
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Id"
+                    },
+                    "board_id": {
+                      "anyOf": [
+                        {
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Board Id"
+                    },
+                    "board_execution_id": {
+                      "anyOf": [
+                        {
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Board Execution Id"
+                    },
+                    "nested_assembly_id": {
+                      "anyOf": [
+                        {
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Nested Assembly Id"
+                    },
+                    "nested_assembly_execution_id": {
+                      "anyOf": [
+                        {
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Nested Assembly Execution Id"
+                    },
+                    "quantity": {
+                      "default": 1,
+                      "maximum": 999999,
+                      "minimum": 0,
+                      "title": "Quantity",
+                      "type": "integer"
+                    }
+                  },
+                  "title": "AssemblyCompositionPosition",
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "maxItems": 1000,
+                "title": "Items",
+                "type": "array"
+              },
+              "required": true
+            },
+            "items.id": {
+              "label": "Идентификатор существующей позиции",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Id"
+              },
+              "required": false
+            },
+            "items.board_id": {
+              "label": "Ревизия платы",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Board Id"
+              },
+              "required": false
+            },
+            "items.board_execution_id": {
+              "label": "Исполнение платы",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Board Execution Id"
+              },
+              "required": false
+            },
+            "items.nested_assembly_id": {
+              "label": "Вложенная сборка",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Nested Assembly Id"
+              },
+              "required": false
+            },
+            "items.nested_assembly_execution_id": {
+              "label": "Исполнение вложенной сборки",
+              "schema": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Nested Assembly Execution Id"
+              },
+              "required": false
+            },
+            "items.quantity": {
+              "label": "Количество",
+              "schema": {
+                "default": 1,
+                "maximum": 999999,
+                "minimum": 0,
+                "title": "Quantity",
+                "type": "integer"
+              },
+              "required": false
+            }
+          },
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "execution_id": {
+                "anyOf": [
+                  {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Execution Id"
+              },
+              "items": {
+                "items": {
+                  "properties": {
+                    "id": {
+                      "anyOf": [
+                        {
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Id"
+                    },
+                    "board_id": {
+                      "anyOf": [
+                        {
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Board Id"
+                    },
+                    "board_execution_id": {
+                      "anyOf": [
+                        {
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Board Execution Id"
+                    },
+                    "nested_assembly_id": {
+                      "anyOf": [
+                        {
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Nested Assembly Id"
+                    },
+                    "nested_assembly_execution_id": {
+                      "anyOf": [
+                        {
+                          "format": "uuid",
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "title": "Nested Assembly Execution Id"
+                    },
+                    "quantity": {
+                      "default": 1,
+                      "maximum": 999999,
+                      "minimum": 0,
+                      "title": "Quantity",
+                      "type": "integer"
+                    }
+                  },
+                  "title": "AssemblyCompositionPosition",
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "maxItems": 1000,
+                "title": "Items",
+                "type": "array"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "items"
+            ]
+          },
+          "required": [
+            "items"
+          ],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [
+            {
+              "when": {
+                "execution_id": null
+              },
+              "minimum": {
+                "items.quantity": 1
+              }
+            },
+            {
+              "when": {
+                "items.id": null
+              },
+              "exactly_one": [
+                "items.board_id",
+                "items.nested_assembly_id"
+              ]
+            },
+            {
+              "when": {
+                "items.id": "existing_position_id"
+              },
+              "id_scope": "selected_execution",
+              "omitted_fields": "preserve"
+            },
+            {
+              "when": {
+                "position_effect": "create"
+              },
+              "required_grants": [
+                "items.quantity"
+              ]
+            },
+            {
+              "when": {
+                "side_effect": "legacy_board_membership_change"
+              },
+              "required_grants": [
+                "items.quantity"
+              ]
+            },
+            {
+              "when": {
+                "side_effect": "reparent_board_entry"
+              },
+              "required_action_grants": {
+                "eskd_entry.update": [
+                  "parent_id"
+                ]
+              }
+            },
+            {
+              "when": {
+                "side_effect": "add_product_board"
+              },
+              "required_action_grants": {
+                "product_board.add": [
+                  "board_id",
+                  "quantity"
+                ]
+              }
+            }
+          ],
+          "allow_empty_grant": false
+        },
+        "add_legacy_board": {
+          "label": "Добавить плату через старую связь",
+          "description": "Для добавления платы и изменения её количества используется замена состава.",
+          "reason": "Для добавления платы и изменения её количества используется замена состава.",
+          "target": null,
+          "result": null,
+          "available": false,
+          "mode": "action",
+          "inputs": {},
+          "input_schema": {
+            "type": "object",
+            "additionalProperties": false
+          },
+          "required": [],
+          "required_any": [],
+          "input_options": [],
+          "conditions": [],
+          "allow_empty_grant": false
+        }
+      }
+    }
+  }
+}

@@ -10,13 +10,29 @@ import ssl
 import sys
 import time
 import warnings
+from ipaddress import ip_address, ip_network
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener, getproxies, proxy_bypass
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener, getproxies, proxy_bypass
 from uuid import UUID
 
 PREFIX = "/api/integration/v1"
 GROUP = {"assembly": "assemblies", "complex": "complexes", "product": "products"}
+
+
+LAN_NETWORKS = tuple(ip_network(cidr) for cidr in (
+    "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "fc00::/7",
+))
+
+
+def is_lan_authority(parts):
+    if not re.fullmatch(r"(?:[0-9.]+|\[[0-9a-fA-F:]+\])(?::[0-9]+)?", parts.netloc):
+        return False
+    try:
+        address = ip_address(parts.hostname)
+    except ValueError:
+        return False
+    return any(address in network for network in LAN_NETWORKS)
 
 
 class ClientError(RuntimeError):
@@ -31,7 +47,7 @@ class NoRedirect(HTTPRedirectHandler):
 class Client:
     def __init__(self):
         origin = os.getenv("PCB_KARTOTEKA_BASE_URL", "")
-        origin_error = "An HTTPS origin or an agreed local tunnel is required"
+        origin_error = "Use an HTTPS origin, a loopback tunnel or explicitly enabled trusted-LAN HTTP"
         if not re.fullmatch(r"[!-~]+", origin) or "\\" in origin or "?" in origin or "#" in origin:
             raise ClientError(origin_error)
         parts = None
@@ -43,12 +59,15 @@ class Client:
         if parts is None:
             raise ClientError(origin_error)
         local = parts.hostname in {"localhost", "127.0.0.1", "::1"}
+        http = parts.scheme == "http"
+        lan = http and os.getenv("PCB_KARTOTEKA_ALLOW_LAN_HTTP") == "1" and is_lan_authority(parts)
         if (not parts.hostname or parts.username is not None or parts.password is not None
-                or parts.path not in {"", "/"} or parts.netloc.endswith(":")
-                or not (parts.scheme == "https" or (parts.scheme == "http" and local))):
+                or parts.path not in {"", "/"}
+                or not re.fullmatch(r"(?:\[[^\[\]]+\]|[^:\[\]]+)(?::[0-9]+)?", parts.netloc)
+                or not (parts.scheme == "https" or (http and (local or lan)))):
             raise ClientError(origin_error)
         self.origin = origin.rstrip("/")
-        if parts.scheme == "http" and getproxies().get("http") and not proxy_bypass(parts.netloc):
+        if http and local and getproxies().get("http") and not proxy_bypass(parts.netloc):
             raise ClientError("The local HTTP tunnel requires an agreed proxy-free local route")
         try:
             self.timeout = float(os.getenv("PCB_KARTOTEKA_TIMEOUT", "15"))
@@ -74,7 +93,7 @@ class Client:
         if not re.fullmatch(r"[A-Za-z0-9._~+/-]+=*", token):
             raise ClientError("Invalid API key format")
         self._token = token
-        self.http = build_opener(NoRedirect())
+        self.http = build_opener(ProxyHandler({}), NoRedirect()) if http else build_opener(NoRedirect())
 
     def get(self, path, **params):
         if not re.fullmatch(r"/[a-zA-Z0-9-]+(?:/[a-zA-Z0-9-]+)*", path):

@@ -3,11 +3,11 @@
   "files": [
     {
       "path": ".env.example",
-      "sha256": "15e8dafb956b555594e6558a40b2df3c22c094691b554908aaa734428197369b"
+      "sha256": "94a167392279529f5eada7bb663cd02cf27a3dfcd330f8372b391c05e55c1146"
     },
     {
       "path": ".gitattributes",
-      "sha256": "6bdbf20557e16977eeac8295f05a07916323b5226b9feab8d1a537ff8cee68dd"
+      "sha256": "4909470ca8df4ea8b1e73d9343e6b3194a0ef3275a7a0d17da647b77418f1382"
     },
     {
       "path": "LICENSE",
@@ -15,43 +15,39 @@
     },
     {
       "path": "README.md",
-      "sha256": "cc2ac1eeb63358d33ae32f86e272a617ffd451c27c8466369de3060671707891"
+      "sha256": "076ff7b28444d23038602db082aca2f9b4166e805a6019a5e0bd6845d24d4bd1"
     },
     {
       "path": "compose.yaml",
-      "sha256": "b8e78c866bee455a84c96b0023275116be0fe339d5d8c9441ba2372795b22eb6"
+      "sha256": "b9c757cf30579afdf334c1fd519bf4ab18e4459e4ed23f29e435822438248777"
     },
     {
-      "path": "docs/ACTIVITY.md",
-      "sha256": "a3a627d220c1263d3a551d7c6bcf3f523b7ceadb8f046324dfbd5ed8c0f144b0"
-    },
-    {
-      "path": "docs/ADMIN_GUIDE.md",
-      "sha256": "e9c0a18e67655bfb93028ff26f3b77d9a9f5762a35cd33dfe9103da87fe7fa77"
-    },
-    {
-      "path": "docs/INTEGRATION_API_AUDIT_OPERATIONS.md",
-      "sha256": "c02018b84f09edc8b9396c4518eb8047574e92ee150091a39bc627bfb24c8ed5"
+      "path": "docs/INSTALL.md",
+      "sha256": "616f08506b5820e33da16788134b7f9f549346c0c323af7b2582d9352709f960"
     },
     {
       "path": "docs/OPERATIONS.md",
-      "sha256": "341525fe320288ee613d06b437b734229a5725ee11d88bfe529a03840faea264"
-    },
-    {
-      "path": "docs/REGISTRY_ACCESS.md",
-      "sha256": "5cf3c14635dfc9b2ee2bb6d727e74801506afbc6b78b7c8aeb81ea87df3b1c86"
-    },
-    {
-      "path": "docs/RELEASE.md",
-      "sha256": "b86f00f6ce15c3c41ba969cfa868aeb008b8c1db69b60886f355e20dd4d275da"
+      "sha256": "ddd25ddb5d280014e859458de87686c9b5fd179af88a3ba65760cbf96b34c43f"
     },
     {
       "path": "docs/RELEASE_NOTES.md",
-      "sha256": "f3851cfa66240ff61a2a7acf7dc24ad35db4b08db887eb473405795649f7052e"
+      "sha256": "640faa433fa34b1115041671792638d6a987caa5cd59e29a432ca3ee31974bbe"
+    },
+    {
+      "path": "docs/UPGRADE.md",
+      "sha256": "9a6c506e1ac6c2ffd9da4d5635d8e73903ef67095c2ebfec1fcd646a55db4961"
     },
     {
       "path": "docs/api/PCB_KARTOTEKA_API_AGENT.md",
-      "sha256": "fdb855b13efa524349c7856b77da927b78fcdfcd911bd78c06a30aec9dd3c08e"
+      "sha256": "42a879d2e32d61ef0c01708c29920330c7c8f725b8245cdfcb3d5f6017d07535"
+    },
+    {
+      "path": "docs/api/altium_client.py",
+      "sha256": "5a47232b3bc8982db17b0ff42bd8187159280c77f2df36db9b400f9ec44baada"
+    },
+    {
+      "path": "docs/api/customer-openapi-v2.json",
+      "sha256": "e8fe5ab9f4f4a7ad45c0b1d229a12248a6d8949397fbced2985a60abffcbc2f4"
     },
     {
       "path": "docs/api/customer-openapi.json",
@@ -59,23 +55,35 @@
     },
     {
       "path": "docs/api/en/PCB_KARTOTEKA_API_CLIENT_GUIDE_EN.md",
-      "sha256": "8ecc094da89f3a342b9ef867347c93a68612d7cd55dd393f3c1ead17a7eb441f"
+      "sha256": "d54fc0169be28bed8e45d67cb1b12b721ac02c7a4b5d3e5108de914c4c1b18ac"
     },
     {
       "path": "docs/api/en/START_HERE.md",
-      "sha256": "06bca8d56d94f315bc6d1aae5a5256f20ebbaba805d1f97cde326b80cebc23f5"
+      "sha256": "b59ef26db5052671147a1ed68bc7361b5fcd9ea743e2599d91796ea4ef6f6499"
+    },
+    {
+      "path": "docs/api/integration-capabilities-v2.schema.json",
+      "sha256": "a61b96a4a39b40d8cd08d60af900e1d035013f6160937ae824c12d55e3f74dd9"
+    },
+    {
+      "path": "docs/api/integration-field-catalog-v2.json",
+      "sha256": "fc3c7d5bfd85ff8fa19f88418bd4d933a8a433c32b7ec174ef303019306aaafc"
     },
     {
       "path": "docs/api/pcb_client.py",
-      "sha256": "19265a57b155ff0eed51fbcee50731adf97d0e35fd3bb277346fe4d565bca4cc"
+      "sha256": "14e5fc8388dfc0d4eb05d6b483a58f72643a899f5c57c08e2d4a9a144e0fc181"
     },
     {
       "path": "docs/api/ru/PCB_KARTOTEKA_API_CLIENT_GUIDE.md",
-      "sha256": "e52a16234848794f0549dbc55db9c686333149ca131648624c06d06ac1fdee78"
+      "sha256": "d1cd93a889c034dd5f9983f40262a83c21195a6bd7cab581f1998a56964e354d"
+    },
+    {
+      "path": "install.sh",
+      "sha256": "b1d928fa8cb706c0d6ef83532ce41dca0e2165b9d4300052be384ab1bc15702d"
     },
     {
       "path": "licenses/README.md",
-      "sha256": "16dd3196925fb20146f221558319a31fc8bb0edab2cff67547a511f5462fbeda"
+      "sha256": "76f62ceb6051842347e1ac57df6c323472867d86230e3ba4167a9cfde85386e6"
     },
     {
       "path": "licenses/alpine/aom-3.14.1-r0/libaom-3.14.1/LICENSE",
@@ -107,6 +115,10 @@
     },
     {
       "path": "licenses/alpine/busybox-1.37.0-r32/busybox-1.37.0/LICENSE",
+      "sha256": "bbfc9843646d483c334664f651c208b9839626891d8f17604db2146962f43548"
+    },
+    {
+      "path": "licenses/alpine/busybox-1.37.0-r35/busybox-1.37.0/LICENSE",
       "sha256": "bbfc9843646d483c334664f651c208b9839626891d8f17604db2146962f43548"
     },
     {
@@ -359,6 +371,18 @@
     },
     {
       "path": "licenses/alpine/krb5-1.22.3-r0/krb5-1.22.3/doc/notice.rst",
+      "sha256": "8174f89fd792b92bb75d3d9c1bdddbb1689f8f6b8709c21dc1d08952e24d49e6"
+    },
+    {
+      "path": "licenses/alpine/krb5-1.22.5-r0/krb5-1.22.5/NOTICE",
+      "sha256": "a11085f3471c71bead67a61038d45cb60b306434ccaaaeef2f59ffb4b474077e"
+    },
+    {
+      "path": "licenses/alpine/krb5-1.22.5-r0/krb5-1.22.5/doc/copyright.rst",
+      "sha256": "5f0bdbe8d98be3b73752e48b0f1deb57e0573926c6d7d55a44de2b4ac2c181c8"
+    },
+    {
+      "path": "licenses/alpine/krb5-1.22.5-r0/krb5-1.22.5/doc/notice.rst",
       "sha256": "8174f89fd792b92bb75d3d9c1bdddbb1689f8f6b8709c21dc1d08952e24d49e6"
     },
     {
@@ -682,6 +706,14 @@
       "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9"
     },
     {
+      "path": "licenses/alpine/sqlite-3.54.1-r1/sqlite-autoconf-3540100/autosetup/LICENSE",
+      "sha256": "679b9208e67df09977456d1d2ae4d885b9badf02c47b45a28cf95ee27c14cb18"
+    },
+    {
+      "path": "licenses/alpine/sqlite-3.54.1-r1/sqlite-autoconf-3540100/tea/license.terms",
+      "sha256": "66e056b6e8687f32af30d5187611b98b12a8f46f07aaf62f43585f276e8f0ac9"
+    },
+    {
       "path": "licenses/alpine/tiff-4.7.2-r0/tiff-4.7.2/LICENSE.md",
       "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade"
     },
@@ -823,7 +855,7 @@
     },
     {
       "path": "licenses/components.json",
-      "sha256": "22ccebb5384329739da7f81b421fcff72b3ab8c9d51b6c4abec379a30e24d53f"
+      "sha256": "9cabf451d1712e8be61df828541da70e04ab234693e4ac2b3327f827d73c04e8"
     },
     {
       "path": "licenses/cython-3.1.8/LICENSE.txt",
@@ -838,7 +870,7 @@
       "sha256": "1953150d5d4b10c7542cee6f6e0c613b2682545233f069d75cfff1936386ce10"
     },
     {
-      "path": "licenses/npm/axios-1.20.0/package/LICENSE",
+      "path": "licenses/npm/axios-1.21.0/package/LICENSE",
       "sha256": "82761059eaedacb3356803aea8a170d8298609f91b14fc32ee1bfb40d690183c"
     },
     {
@@ -3007,15 +3039,15 @@
     },
     {
       "path": "release-manifest.json",
-      "sha256": "96b6e3dd238e88c413fe3e26b98fdd9135a4aadd164a39772632a12eb8be3292"
+      "sha256": "a2caec0131eb288c38d49cc9a8f55c2fd14bde514bb8f63e906401021c7980db"
     },
     {
       "path": "sbom/activity.cdx.json",
-      "sha256": "580dc397887e11967dd8d1770b345d07689e13b8896e5832d88372ad417ceaf4"
+      "sha256": "fe68d1e2525d6dbe105e6a3857dc6a38e2892cf1a9ce5808953a82697f644126"
     },
     {
       "path": "sbom/backend.cdx.json",
-      "sha256": "737d2a3eb6e373f08a6fd7c5f6feaa877cd591508fe5418b1f8cc3fa94d80016"
+      "sha256": "c66e64ff3c308638f8c0e5784e06fdf3d8eba72be1ad0b77787cad1b5c2e97a0"
     },
     {
       "path": "sbom/bcrypt-source-closure.cdx.json",
@@ -3023,11 +3055,11 @@
     },
     {
       "path": "sbom/frontend.cdx.json",
-      "sha256": "2d7055e25084dd4fd8df275190afe8c46bc4488b3db41685dbf8fd5f0df2e7a6"
+      "sha256": "6e753694e7430e5d5c7754e0f888ff8050002e5a7afd03f242d12b35c2b91327"
     },
     {
       "path": "sbom/postgres.cdx.json",
-      "sha256": "876a8b0a3ebf056275098439fbbe0823506aa1867b22797cc91276e2fe173fe9"
+      "sha256": "cc8db2561fa5287a1942baabcf81592babb4833516eba53b0e2f256e0c122925"
     },
     {
       "path": "sbom/upstream-wheels/greenlet-3.5.6.dist-info/auditwheel.cdx.json",
@@ -3051,11 +3083,11 @@
     },
     {
       "path": "scripts/backup-activity.sh",
-      "sha256": "6c6d52dcac6e7a3da403f1219305e4025c24370b1105136b85d12e2600b36b12"
+      "sha256": "89672b58c4e21936447ccfb2f18481b6ca5984313d4110719cff3f5eb75605a0"
     },
     {
       "path": "scripts/backup.sh",
-      "sha256": "58a6096030eb9e2ff34ad9d016ea2d919e446560aeecb9d14be66af4a7045489"
+      "sha256": "72076164c9176c3014e295f95212aec7bec3040cfcbfc0c8967e1b4af188e187"
     },
     {
       "path": "scripts/bootstrap-activity-role.sh",
@@ -3063,7 +3095,7 @@
     },
     {
       "path": "scripts/bootstrap-app-role.sh",
-      "sha256": "c9f5fbc70a3999c8dbd969b46fd8ac31859d6e31784653b7667df3bf9715db14"
+      "sha256": "eb91bc39a352ac1cf38d31dad9690a07aaa92ed9592a4b1155cc1a8d1cd39ae8"
     },
     {
       "path": "scripts/bootstrap-audit-role.sh",
@@ -3074,16 +3106,32 @@
       "sha256": "a2f0bcc80f1e1e36a482392853b9b30799a85a8ff7d176be6d2ea7df8351caef"
     },
     {
+      "path": "scripts/customer-config.py",
+      "sha256": "a8ef92675dffaae7ad332cf2b529ac3b0e62c9e0acd7e2fca32751f436b12c96"
+    },
+    {
+      "path": "scripts/customer-install.sh",
+      "sha256": "149f8f2c93350429e663785da05b0d0fb76b7a89d26e9a01fd46654c839e79d2"
+    },
+    {
+      "path": "scripts/customer-upgrade.sh",
+      "sha256": "97c2e1150110165a4b6c4b8e18094657310e314791e5161807c90f395eb8fcfb"
+    },
+    {
       "path": "scripts/initialize-env.py",
       "sha256": "8c6560aa56141b4018e2b5cbbef52653ece78e00f839ea30c1550ec42f936dab"
     },
     {
       "path": "scripts/restore-activity.sh",
-      "sha256": "88e6bb34e8acd9f6f3b44a079b90d2ce13dd1bf2cda29a387364a25ac53e5a81"
+      "sha256": "f01b44ebf75bfef3cb29699479a00687595e8178a8a0e938885e9f3acd8fb046"
     },
     {
       "path": "scripts/restore.sh",
-      "sha256": "87facaa430487698c7e98b853cdd6eee40376173d1f769384be8b7442e0332a2"
+      "sha256": "4abce6b9da6b7c8b2a16107f69eea306459ed491b95fa28eb68762a336cdb730"
+    },
+    {
+      "path": "upgrade.sh",
+      "sha256": "df3d9bc0817eacf7f4f775df5b491c18be47cf98bcced21ab96d244601b2cf88"
     }
   ]
 }

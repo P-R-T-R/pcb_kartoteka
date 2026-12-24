@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "2.0"
+    },
+    "integration_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "scope": {
+      "enum": [
+        "all",
+        "selected"
+      ]
+    },
+    "include_created_projects": {
+      "type": "boolean"
+    },
+    "read_views": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Complete read views granted to this key, relative to /api/integration/v2. Object and project scope is checked on each call."
+    },
+    "resources": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "actions": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "result": {
+                  "type": "string"
+                },
+                "available": {
+                  "const": true
+                },
+                "mode": {
+                  "type": "string"
+                },
+                "inputs": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      },
+                      "schema": {
+                        "type": "object"
+                      },
+                      "required": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": true,
+                    "required": [
+                      "label",
+                      "schema",
+                      "required"
+                    ]
+                  }
+                },
+                "required": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "required_any": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "input_options": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "conditions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "allow_empty_grant": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "label",
+                "target",
+                "result",
+                "inputs"
+              ]
+            }
+          },
+          "read": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "schema": {
+                  "type": "object"
+                },
+                "classification": {
+                  "type": "string"
+                },
+                "readable": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "write_reason": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true,
+              "required": [
+                "label",
+                "schema",
+                "classification"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "actions",
+          "read"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "integration_id",
+    "scope",
+    "include_created_projects",
+    "resources",
+    "read_views"
+  ]
+}

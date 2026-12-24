@@ -1,18 +1,38 @@
-# Integration agent start here
+# PCB Kartoteka Integration API · Start here
 
-1. Obtain the customer's installation origin, approved network route and a service key with the required project scope from the customer administrator. The administrator creates and controls this key. Keep it in a secret store.
-2. Read [the API guide](PCB_KARTOTEKA_API_CLIENT_GUIDE_EN.md) and [the OpenAPI contract](../customer-openapi.json). The contract lists 30 read-only GET operations.
-3. From docs/api, set PCB_KARTOTEKA_BASE_URL to the customer's origin and pass the key to PCB_KARTOTEKA_API_TOKEN. Run python pcb_client.py get /projects limit=1 offset=0. On POSIX use python3. Verify HTTP 200, JSON and api_version v1.
-4. Iterate accessible projects with python pcb_client.py pages /projects. Store typed UUIDs with the installation identity. Read revisions and executions separately and preserve each composition occurrence and quantity.
-5. Where Used returns direct parents. Follow parents to traverse further, with cycle and depth protection. Preserve unknown quantities and unspecified selections.
-6. Treat empty or inaccessible results according to the guide. Pace requests, respect Retry-After and report sanitized failures to the administrator. Never place secrets in logs or source code.
+Choose the API version that matches the service key issued by your installation administrator.
 
-Use validated HTTPS for network connections. The included [Python client](../pcb_client.py) also supports approved loopback HTTP. For a customer-approved HTTP-only internal network, use an appropriate client for that network.
+- **v2** supports permission discovery, field-level reads and authorized writes. Use the [v2 client guide](PCB_KARTOTEKA_API_CLIENT_GUIDE_EN.md), [OpenAPI contract](../customer-openapi-v2.json) and [Altium reference client](../altium_client.py). Run `python altium_client.py` with the supplied origin and key to discover capabilities.
+- **v1** preserves the 30 read-only operations for legacy service keys. Follow the first-request example below to identify board revisions, read engineering compositions or trace where a component is used.
 
-For direct access on an authorized customer LAN, set `PCB_KARTOTEKA_BASE_URL` to the Compose server origin, for example `http://192.168.1.20:18003`. The curl example reads the header from standard input.
+| Connection setting | Value |
+|---|---|
+| Base URL | Installation origin supplied by the owner. Use verified HTTPS by default. |
+| API prefix and version | `/api/integration/v1`, version `v1` |
+| Request headers | `Authorization: Bearer <API_KEY>` and `Accept: application/json` |
 
-```sh
-printf 'Authorization: Bearer %s\n' "$PCB_KARTOTEKA_API_TOKEN" |
-  curl --fail --header @- --header 'Accept: application/json' \
-    "${PCB_KARTOTEKA_BASE_URL}/api/integration/v1/projects?limit=1"
+The owner supplies the API key separately and chooses its expiration. The machine API requires only the service key and the documented request headers.
+
+For an isolated, trusted LAN approved by the installation owner, set `PCB_KARTOTEKA_BASE_URL=http://192.168.10.42:8080` to the actual gateway origin and set `PCB_KARTOTEKA_ALLOW_LAN_HTTP=1` for this Python process. The setting is off by default. It accepts literal RFC 1918 IPv4 or IPv6 ULA addresses. HTTP exposes the service key and engineering data in cleartext and provides no server authentication or protection against tampering. Use trusted HTTPS on public or untrusted networks. The reference client connects directly in LAN HTTP mode and rejects redirects.
+
+## Make your first v1 request
+
+Extract the ZIP. From the directory containing [pcb_client.py](../pcb_client.py), set the base URL for this process. Replace `kartoteka.example.invalid` in the examples with the owner-supplied origin. Use Python 3.10 or later. Your secret store can supply `PCB_KARTOTEKA_API_TOKEN` to the process. In an interactive terminal, leaving that variable unset makes the client prompt for the key with input hidden. Keep the key in the secret store.
+
+**PowerShell**
+```powershell
+$env:PCB_KARTOTEKA_BASE_URL = 'https://kartoteka.example.invalid'
+python pcb_client.py get /projects limit=1 offset=0
 ```
+
+**POSIX shell**
+```sh
+export PCB_KARTOTEKA_BASE_URL='https://kartoteka.example.invalid'
+python3 pcb_client.py get /projects limit=1 offset=0
+```
+
+The client sends `GET https://kartoteka.example.invalid/api/integration/v1/projects?limit=1&offset=0`. Expect HTTP 200 and a JSON object with `api_version: "v1"`, `items`, `total`, `limit` and `offset`. To discover **all** projects assigned to the key, run `python pcb_client.py pages /projects` (use `python3` on POSIX). Store each project's UUID from `id`; use `number` and `name` for display. An empty list can be valid.
+
+A full-catalog key includes future projects. A selected-project key exposes only its assignments. Build your integration from the scope returned to your key.
+
+Read the [complete guide](PCB_KARTOTEKA_API_CLIENT_GUIDE_EN.md) for all 30 operations, field meanings, pagination, limits, and worked composition examples. The [OpenAPI 3.1 file](../customer-openapi.json) describes the same customer routes for client generation.
