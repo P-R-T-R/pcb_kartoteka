@@ -8,10 +8,11 @@ published_source_project() {
         --filter label=com.docker.compose.service=backend) || return 1
     case "$source_backend" in ''|*[!0-9a-f]*) return 1 ;; esac
     source_image=$(docker inspect -f '{{.Config.Image}}' "$source_backend") || return 1
-    # Exact backends from the published 0.9.2 and 0.10.1 package models.
+    # Exact backends from the published 0.9.2, 0.10.1 and 0.11.0 package models.
     case "$source_image" in
         *@sha256:1aabf7823f63e7a2f77b8bf1303f50966a22464057bdd5916cf14765e1633480|\
-        *@sha256:8e09ae8f75bb6308feafe694a41689cbc33123b78fc01fef04c1e4cff26b8386)
+        *@sha256:8e09ae8f75bb6308feafe694a41689cbc33123b78fc01fef04c1e4cff26b8386|\
+        *@sha256:22ed205040bce67d0893a8e8e3637b20e405cae3ef9705557a83ebeed775793f)
             printf '%s\n' "$candidate_project"
             ;;
         *) return 1 ;;
@@ -39,7 +40,7 @@ find_source() {
         old_project=$found_project
     done
     [ -n "$source_postgres" ] ||
-        fail 'Установка из архива 0.9.2 или 0.10.1 не найдена. Запустите предыдущий выпуск из его каталога и повторите обновление.'
+        fail 'Установка из архива 0.9.2, 0.10.1 или 0.11.0 не найдена. Запустите предыдущий выпуск из его каталога и повторите обновление.'
     source_activity=$(containers -a --filter "label=com.docker.compose.project=$old_project" \
         --filter label=com.docker.compose.service=activity-db) || fail 'Не удалось определить исходную базу Activity.'
     case "$source_activity" in *[!0-9a-f]*) fail 'Найдено несколько баз Activity.' ;; esac
@@ -185,8 +186,8 @@ upgrade_install() {
         old_revision=$(revision "$source_postgres" 2>/dev/null) ||
             fail 'В исходной базе отсутствует завершённая схема PCB Kartoteka.'
         case "$old_revision" in
-            042_shared_assembly_boards|046_integration_audit_retention) ;;
-            *) fail 'Поддерживается обновление опубликованных версий 0.9.2 и 0.10.1.' ;;
+            042_shared_assembly_boards|046_integration_audit_retention|047_integration_write) ;;
+            *) fail 'Поддерживается обновление опубликованных версий 0.9.2, 0.10.1 и 0.11.0.' ;;
         esac
         owner=$(query "$source_postgres" 'SELECT quote_ident(current_user)' 2>/dev/null) ||
             fail 'Не удалось проверить владельца исходной базы.'

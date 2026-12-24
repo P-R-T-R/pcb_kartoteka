@@ -1,4 +1,4 @@
-# PCB Kartoteka 0.11.0 third-party notices
+# PCB Kartoteka 0.11.1 third-party notices
 
 The PCB Kartoteka product license is in [LICENSE](../LICENSE). Third-party software, fonts and other materials retain their own licenses. The versions and notices accompanying the four Linux/amd64 image manifests are listed in [components.json](components.json). The [image SBOMs](../sbom/) give the installed package inventory. The original component authors retain their copyright.
 
@@ -16,7 +16,7 @@ The backend SBOM records libuv, LibYAML, llhttp and http-parser under the Python
 
 ## Corresponding source
 
-Obtain `pcb-kartoteka-0.11.0-oss-corresponding-source.tar.gz` alongside the release images or from the same authorized distribution channel. Verify its SHA-256 digest `a238afc12ca70c9daf704e621f06d5cbcbfe708188004d6c9d387a81ff98770b`. It contains upstream archives, applicable patches and build recipes. The archive's source index identifies component origin, version and recipe reference. Where applicable, replace a shared library through the container's normal dynamic linking mechanism and retain its library license and ABI compatibility.
+Obtain `pcb-kartoteka-0.11.1-oss-corresponding-source.tar.gz` alongside the release images or from the same authorized distribution channel. Verify its SHA-256 digest `a238afc12ca70c9daf704e621f06d5cbcbfe708188004d6c9d387a81ff98770b`. It contains upstream archives, applicable patches and build recipes. The archive's source index identifies component origin, version and recipe reference. Where applicable, replace a shared library through the container's normal dynamic linking mechanism and retain its library license and ABI compatibility.
 
 The source archive contains third-party source under its original terms. Access to it is independent of the product source and any application login.
 

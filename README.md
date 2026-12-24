@@ -1,8 +1,8 @@
-# PCB Kartoteka 0.11.0
+# PCB Kartoteka 0.11.1
 
 Картотека печатных плат, изделий и их исполнений с историей изменений и Integration API.
 
-Для установки и обновления используйте [официальный клиентский ZIP 0.11.0](https://github.com/P-R-T-R/pcb_kartoteka/releases/download/v0.11.0/PCB-Kartoteka-0.11.0-linux-amd64.zip). [SHA-256 архива](https://github.com/P-R-T-R/pcb_kartoteka/releases/download/v0.11.0/PCB-Kartoteka-0.11.0-linux-amd64.zip.sha256)
+Для установки и обновления используйте [официальный клиентский ZIP 0.11.1](https://github.com/P-R-T-R/pcb_kartoteka/releases/download/v0.11.1/PCB-Kartoteka-0.11.1-linux-amd64.zip). [SHA-256 архива](https://github.com/P-R-T-R/pcb_kartoteka/releases/download/v0.11.1/PCB-Kartoteka-0.11.1-linux-amd64.zip.sha256)
 
 **Требования.** Сервер Linux/amd64, Docker Engine с плагином Docker Compose (с поддержкой `up --wait`), доступ к `ghcr.io` и свободный порт.
 

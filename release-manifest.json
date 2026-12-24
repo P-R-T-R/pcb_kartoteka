@@ -1,6 +1,6 @@
 {
-  "version": "0.11.0",
-  "applicationVersion": "0.11.0",
+  "version": "0.11.1",
+  "applicationVersion": "0.11.1",
   "schemaVersion": 1,
   "status": "stable",
   "distribution": "public-customer-release",
@@ -9,9 +9,9 @@
   "alembic": "047_integration_write",
   "images": {
     "backend": {
-      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-backend-stable:0.11.0@sha256:22ed205040bce67d0893a8e8e3637b20e405cae3ef9705557a83ebeed775793f",
-      "manifest": "sha256:22ed205040bce67d0893a8e8e3637b20e405cae3ef9705557a83ebeed775793f",
-      "config": "sha256:a9c0c65457057547e13eb3df1221875d164ca025cf59702198df0cb0ce725145",
+      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-backend-stable:0.11.1@sha256:05024bba4ebc954541a932009e5ff9f0e39df024a23e52242b2ae6afb0ac3ff3",
+      "manifest": "sha256:05024bba4ebc954541a932009e5ff9f0e39df024a23e52242b2ae6afb0ac3ff3",
+      "config": "sha256:2e3ab0b50f944fed2f4b18eb6c9d410bf2a69e51bce503b0cf081005e2a0657f",
       "services": [
         "backend",
         "audit-maintenance",
@@ -19,7 +19,7 @@
       ]
     },
     "frontend": {
-      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-frontend-stable:0.11.0@sha256:3d276fbe56e69694ca9609cdfeeff522ce281d2c0a9643d188f18b570a0869d1",
+      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-frontend-stable:0.11.1@sha256:3d276fbe56e69694ca9609cdfeeff522ce281d2c0a9643d188f18b570a0869d1",
       "manifest": "sha256:3d276fbe56e69694ca9609cdfeeff522ce281d2c0a9643d188f18b570a0869d1",
       "config": "sha256:11797fd6ed6fc90fc842bbf4baae929677948107a37451613f4a7769fe0dbf0f",
       "services": [
@@ -28,7 +28,7 @@
       ]
     },
     "activity": {
-      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-backend-stable:0.11.0-activity@sha256:8ff6157358a9d80513f9d7b41c179a72c018ad67e6c050acc40ec0b0a35d7151",
+      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-backend-stable:0.11.1-activity@sha256:8ff6157358a9d80513f9d7b41c179a72c018ad67e6c050acc40ec0b0a35d7151",
       "manifest": "sha256:8ff6157358a9d80513f9d7b41c179a72c018ad67e6c050acc40ec0b0a35d7151",
       "config": "sha256:8e0cb1c103124846540631867aa06f6192a6fd7ebdd11af6b40150f93c10266c",
       "services": [
@@ -37,7 +37,7 @@
       ]
     },
     "postgres": {
-      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-backend-stable:0.11.0-postgres@sha256:c76655054a77a204c0998633b600e86b316f65df0c96110f1d039d595dd65116",
+      "reference": "ghcr.io/p-r-t-r/pcb-kartoteka-backend-stable:0.11.1-postgres@sha256:c76655054a77a204c0998633b600e86b316f65df0c96110f1d039d595dd65116",
       "manifest": "sha256:c76655054a77a204c0998633b600e86b316f65df0c96110f1d039d595dd65116",
       "config": "sha256:072b0011e2a9b541d41daf18ea3c99b9b79896a4f35558c4af4796d715abe3cd",
       "services": [
@@ -51,9 +51,9 @@
     }
   },
   "correspondingSource": {
-    "name": "pcb-kartoteka-0.11.0-oss-corresponding-source.tar.gz",
+    "name": "pcb-kartoteka-0.11.1-oss-corresponding-source.tar.gz",
     "bytes": 366942798,
     "sha256": "a238afc12ca70c9daf704e621f06d5cbcbfe708188004d6c9d387a81ff98770b"
   },
-  "qualifiedDistributionSha256": "2b685590b097f94a65a022f7109c8996f1ccc4b50530ea3d0e23cc6c56226c64"
+  "qualifiedDistributionSha256": "bcfc261396423fa736fd930172ac577cf62c7aa1b578b5f3ccecd91987bbf588"
 }

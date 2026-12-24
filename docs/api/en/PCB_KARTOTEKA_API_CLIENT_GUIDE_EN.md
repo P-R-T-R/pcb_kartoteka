@@ -58,7 +58,7 @@ Before sending, record the installation identity, integration UUID, target, requ
 
 The server stores receipts keyed by integration and operation ID. The current service has no automatic receipt expiration. Administrators may need to reconcile a pending write after a key expires or is revoked. For a replacement key, establish whether the original mutation reached Kartoteka and verify its authoritative IDs before sending anything new.
 
-Application version: **0.11.0**. Integration API versions: **v1** (read-only) and **v2** (catalog 2.0).
+Application version: **0.11.1**. Integration API versions: **v1** (read-only) and **v2** (catalog 2.0).
 
 ## Altium service key profiles
 

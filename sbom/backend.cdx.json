@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:009f8df3-9668-4a11-aa56-44a1212de25b",
+  "serialNumber": "urn:uuid:17b5315b-0409-5383-9958-1c3832fbf866",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-23T19:11:38+00:00",
+    "timestamp": "2026-12-24T10:00:40+00:00",
     "tools": {
       "components": [
         {
@@ -26,11 +26,11 @@
       "properties": [
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:0588337b5b033f9f0b5846cc0b28eece2029633a3d3a8d35163649835ab77cd2"
+          "value": "sha256:17c3503fd6f62f3d3579e82c405eceb63a8a001c1216298406114711adf6d014"
         },
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:06a50db54072a280f654d6ace0692aef9de6dc43d7105e1af5eea0ca83284a88"
+          "value": "sha256:21b40b82f6be1adcae36f22a47276f8ffeddca70e18c8d5ce0778a476740f293"
         },
         {
           "name": "aquasecurity:trivy:DiffID",
@@ -38,7 +38,7 @@
         },
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:617ea9e4972ac06c0c0e016ba123179d6cc5cb23565d7ebd819bb7680054054e"
+          "value": "sha256:744bcba9f56757682459a92920758ee3b662422e654a9f5d74c922f4c3cd6bbf"
         },
         {
           "name": "aquasecurity:trivy:DiffID",
@@ -46,15 +46,11 @@
         },
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:9debb75c7431014fac76882d56b136609181007ef3a2804baff02397cf7fdda4"
+          "value": "sha256:86c33d4d8c2b8e78fab83ec9e391871ea7ecb87c3f0826995c25c6fdb3686c4b"
         },
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:aa617e3c6d1d71b379663c5df94ab2ba49afcbecc5b61d2d960dd38cc83e52f8"
-        },
-        {
-          "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:af041afa17c8d24789ffe266327ec1db70644a6cb2c0a1cfb19fa7efbbf9ca03"
+          "value": "sha256:a8a4cc3e36e48d580b0434023dd62f71706b8dd916c57742cf016f2bd5300aef"
         },
         {
           "name": "aquasecurity:trivy:DiffID",
@@ -62,7 +58,7 @@
         },
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:cea7faeb1008b3e02eabdff142116e498f15cf28a55d75eadcbf987c4766a0f9"
+          "value": "sha256:cfb1a59a921fc02f015585b5fb89ce543264150396c04fa14dcfc0b0c7edf2d1"
         },
         {
           "name": "aquasecurity:trivy:DiffID",
@@ -70,11 +66,11 @@
         },
         {
           "name": "aquasecurity:trivy:DiffID",
-          "value": "sha256:fa77c8193d5ede67ea0b7968e666501082c7bdc31fbf0c1f878abd3a078afcb5"
+          "value": "sha256:e3cd7a7bfe0e8f9478b3894faad73c36d64465599f7d238e8d2ba70c283f9489"
         },
         {
           "name": "aquasecurity:trivy:ImageID",
-          "value": "sha256:a9c0c65457057547e13eb3df1221875d164ca025cf59702198df0cb0ce725145"
+          "value": "sha256:2e3ab0b50f944fed2f4b18eb6c9d410bf2a69e51bce503b0cf081005e2a0657f"
         },
         {
           "name": "aquasecurity:trivy:SchemaVersion",
@@ -82,22 +78,26 @@
         },
         {
           "name": "aquasecurity:trivy:Size",
-          "value": "187160064"
+          "value": "184419840"
+        },
+        {
+          "name": "pcb-kartoteka:distribution-version",
+          "value": "0.11.1"
         },
         {
           "name": "pcb-kartoteka:oci:manifest-digest",
-          "value": "sha256:22ed205040bce67d0893a8e8e3637b20e405cae3ef9705557a83ebeed775793f"
+          "value": "sha256:05024bba4ebc954541a932009e5ff9f0e39df024a23e52242b2ae6afb0ac3ff3"
         },
         {
           "name": "pcb-kartoteka:oci:platform",
           "value": "linux/amd64"
         }
       ],
-      "version": "0.11.0",
+      "version": "0.11.1",
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "22ed205040bce67d0893a8e8e3637b20e405cae3ef9705557a83ebeed775793f"
+          "content": "05024bba4ebc954541a932009e5ff9f0e39df024a23e52242b2ae6afb0ac3ff3"
         }
       ]
     }

@@ -363,7 +363,7 @@ The full profile creates a new board family and a second revision of that family
 
 All examples use synthetic data. Report status, operation and timestamp to the administrator when troubleshooting. Keep credentials, authorization headers and customer field values out of logs.
 
-Application version: **0.11.0**. Integration API versions: **v1** (read-only) and **v2** (catalog 2.0).
+Application version: **0.11.1**. Integration API versions: **v1** (read-only) and **v2** (catalog 2.0).
 
 ## Standalone Python client
 

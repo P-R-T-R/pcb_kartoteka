@@ -3,11 +3,11 @@
   "files": [
     {
       "path": ".env.example",
-      "sha256": "94a167392279529f5eada7bb663cd02cf27a3dfcd330f8372b391c05e55c1146"
+      "sha256": "3726c131bb42ce0872fa4c6d1ab7db46aad8e32f0bd051e6acc865871e504ce9"
     },
     {
       "path": ".gitattributes",
-      "sha256": "4909470ca8df4ea8b1e73d9343e6b3194a0ef3275a7a0d17da647b77418f1382"
+      "sha256": "44bb893c47121f541d5a76886ca6d53c9d33db30be02cbfed9d35c8b0c75a726"
     },
     {
       "path": "LICENSE",
@@ -15,11 +15,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "076ff7b28444d23038602db082aca2f9b4166e805a6019a5e0bd6845d24d4bd1"
+      "sha256": "bc80dee48a2f7334d4cf2a3d5660e438eb90415a67ed189a6cf18d9d8f876777"
     },
     {
       "path": "compose.yaml",
-      "sha256": "b9c757cf30579afdf334c1fd519bf4ab18e4459e4ed23f29e435822438248777"
+      "sha256": "9b70526ba86795f5862a31eacc010a640105a0e90241a183797bf3bd854a3825"
     },
     {
       "path": "docs/INSTALL.md",
@@ -31,15 +31,15 @@
     },
     {
       "path": "docs/RELEASE_NOTES.md",
-      "sha256": "640faa433fa34b1115041671792638d6a987caa5cd59e29a432ca3ee31974bbe"
+      "sha256": "388c852aa93fd624fd04ac9400954ed0ac5ff88b26ffc3a258d962424a5f8cbb"
     },
     {
       "path": "docs/UPGRADE.md",
-      "sha256": "9a6c506e1ac6c2ffd9da4d5635d8e73903ef67095c2ebfec1fcd646a55db4961"
+      "sha256": "b2635b49df76164db55367b99fcf4f93457c813b9fae4696da1852540807a325"
     },
     {
       "path": "docs/api/PCB_KARTOTEKA_API_AGENT.md",
-      "sha256": "42a879d2e32d61ef0c01708c29920330c7c8f725b8245cdfcb3d5f6017d07535"
+      "sha256": "d39f22d7acb2e640768537aad614762299e24d773dc93833bd12fb5351b89e5a"
     },
     {
       "path": "docs/api/altium_client.py",
@@ -55,7 +55,7 @@
     },
     {
       "path": "docs/api/en/PCB_KARTOTEKA_API_CLIENT_GUIDE_EN.md",
-      "sha256": "d54fc0169be28bed8e45d67cb1b12b721ac02c7a4b5d3e5108de914c4c1b18ac"
+      "sha256": "839648101469bff3891c791e671efcac6353f1f5ec26c74e80f7deed111c3f95"
     },
     {
       "path": "docs/api/en/START_HERE.md",
@@ -75,7 +75,7 @@
     },
     {
       "path": "docs/api/ru/PCB_KARTOTEKA_API_CLIENT_GUIDE.md",
-      "sha256": "d1cd93a889c034dd5f9983f40262a83c21195a6bd7cab581f1998a56964e354d"
+      "sha256": "2e6d4a27c5845ae147a8abffab0d4aa469d2b07b8e4b44dc42c8bec97d1e3f3a"
     },
     {
       "path": "install.sh",
@@ -83,7 +83,7 @@
     },
     {
       "path": "licenses/README.md",
-      "sha256": "76f62ceb6051842347e1ac57df6c323472867d86230e3ba4167a9cfde85386e6"
+      "sha256": "ebc1454b8dd3552cdb4767408279e695535c2556ce718aebd1d4f75305bb2ca2"
     },
     {
       "path": "licenses/alpine/aom-3.14.1-r0/libaom-3.14.1/LICENSE",
@@ -855,7 +855,7 @@
     },
     {
       "path": "licenses/components.json",
-      "sha256": "9cabf451d1712e8be61df828541da70e04ab234693e4ac2b3327f827d73c04e8"
+      "sha256": "9acd597e8dea46a3ca8950020dce40afca57a4c11463301f1e31b20e96b6540a"
     },
     {
       "path": "licenses/cython-3.1.8/LICENSE.txt",
@@ -3039,15 +3039,15 @@
     },
     {
       "path": "release-manifest.json",
-      "sha256": "a2caec0131eb288c38d49cc9a8f55c2fd14bde514bb8f63e906401021c7980db"
+      "sha256": "5b79e1919d49fb4427b8a2d7a716682f04e91fb5b34fa4907156f12e8d215893"
     },
     {
       "path": "sbom/activity.cdx.json",
-      "sha256": "fe68d1e2525d6dbe105e6a3857dc6a38e2892cf1a9ce5808953a82697f644126"
+      "sha256": "a94c83d8c10c3f25afe0be4a7359502ec600245c675869204162cfb4f0f788c6"
     },
     {
       "path": "sbom/backend.cdx.json",
-      "sha256": "c66e64ff3c308638f8c0e5784e06fdf3d8eba72be1ad0b77787cad1b5c2e97a0"
+      "sha256": "d906da1500c104668e19f27497361ee68a7be8e531896a6683c8394d289a9bb3"
     },
     {
       "path": "sbom/bcrypt-source-closure.cdx.json",
@@ -3055,11 +3055,11 @@
     },
     {
       "path": "sbom/frontend.cdx.json",
-      "sha256": "6e753694e7430e5d5c7754e0f888ff8050002e5a7afd03f242d12b35c2b91327"
+      "sha256": "630b67d3f66f3a0a4cfd441f82d4f9c7960892898c41207ebb279bd44cdaf659"
     },
     {
       "path": "sbom/postgres.cdx.json",
-      "sha256": "cc8db2561fa5287a1942baabcf81592babb4833516eba53b0e2f256e0c122925"
+      "sha256": "869bd75e1937c408f0d6ef378e0cea0f5a5af9c3eccc3afcddf8703efc59bd0b"
     },
     {
       "path": "sbom/upstream-wheels/greenlet-3.5.6.dist-info/auditwheel.cdx.json",
@@ -3115,7 +3115,7 @@
     },
     {
       "path": "scripts/customer-upgrade.sh",
-      "sha256": "97c2e1150110165a4b6c4b8e18094657310e314791e5161807c90f395eb8fcfb"
+      "sha256": "2e02f2345cc1b2ba801079a8ac3c3f20ccc7bff1ca711c5b1e426aab22f814be"
     },
     {
       "path": "scripts/initialize-env.py",

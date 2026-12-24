@@ -9,6 +9,7 @@
 .gitattributes text eol=lf
 LICENSE text eol=lf
 "/licenses/README.md" -text
+"/licenses/components.json" -text
 "/licenses/rust-dependencies/allocator-api2-0.2.21/allocator-api2-0.2.21/LICENSE-APACHE" -text
 "/licenses/rust-dependencies/allocator-api2-0.2.21/allocator-api2-0.2.21/LICENSE-MIT" -text
 "/licenses/rust-dependencies/allocator-api2-0.3.1/allocator-api2-0.3.1/LICENSE-APACHE" -text
@@ -16,3 +17,7 @@ LICENSE text eol=lf
 "/licenses/rust-dependencies/generic-array-0.14.7/generic-array-0.14.7/LICENSE" -text
 "/licenses/rust-dependencies/vcpkg-0.2.15/vcpkg-0.2.15/LICENSE-APACHE" -text
 "/licenses/rust-dependencies/vcpkg-0.2.15/vcpkg-0.2.15/LICENSE-MIT" -text
+"/sbom/activity.cdx.json" -text
+"/sbom/backend.cdx.json" -text
+"/sbom/frontend.cdx.json" -text
+"/sbom/postgres.cdx.json" -text

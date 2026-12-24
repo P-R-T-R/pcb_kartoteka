@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:512eb578-fdca-4149-b0e8-597c527b1f99",
+  "serialNumber": "urn:uuid:8c54b6d8-7a0f-5db9-96f7-cac60fec0953",
   "version": 1,
   "metadata": {
     "timestamp": "2026-12-23T20:40:17+00:00",
@@ -79,6 +79,10 @@
         {
           "name": "aquasecurity:trivy:Size",
           "value": "82077184"
+        },
+        {
+          "name": "pcb-kartoteka:distribution-version",
+          "value": "0.11.1"
         },
         {
           "name": "pcb-kartoteka:oci:manifest-digest",
@@ -4832,5 +4836,25 @@
       ]
     }
   ],
-  "vulnerabilities": []
+  "vulnerabilities": [
+    {
+      "id": "GHSA-26pv-57r2-4g6r",
+      "source": {
+        "name": "GitHub Advisory Database",
+        "url": "https://github.com/advisories/GHSA-26pv-57r2-4g6r"
+      },
+      "ratings": [
+        {
+          "severity": "medium",
+          "score": 5.9
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:npm/axios@1.21.0"
+        }
+      ],
+      "recommendation": "Use a qualified release with Axios 1.22.0 or later."
+    }
+  ]
 }

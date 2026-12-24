@@ -2,7 +2,7 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:32e9d39b-af10-4f72-9dae-7a8cf1477ad6",
+  "serialNumber": "urn:uuid:68426b81-b4e3-56c7-95fa-cbc150a140ae",
   "version": 1,
   "metadata": {
     "timestamp": "2026-12-23T19:08:46+00:00",
@@ -43,6 +43,10 @@
         {
           "name": "aquasecurity:trivy:Size",
           "value": "297991680"
+        },
+        {
+          "name": "pcb-kartoteka:distribution-version",
+          "value": "0.11.1"
         },
         {
           "name": "pcb-kartoteka:oci:manifest-digest",
